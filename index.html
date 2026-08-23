@@ -1,0 +1,1081 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ARISE — Rise to Your Strongest</title>
+<meta name="theme-color" content="#0A0B0E">
+<meta name="color-scheme" content="dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ARISE">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- set dir/lang BEFORE first paint so returning Arabic users never see an EN→AR flip -->
+<script>try{var _l=localStorage.getItem('vg_lang')||'en',_d=document.documentElement;_d.lang=_l;_d.dir=(_l==='ar')?'rtl':'ltr';}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* ---- base + surfaces (locked charcoal, deepened into 2 elevation tiers) ---- */
+  --bg:#0A0B0E; --bg2:#101216; --line:#252A33; --line2:#333A46;
+  --surface-1:linear-gradient(180deg,#141820,#0E1116);
+  --surface-2:linear-gradient(180deg,#1C212B,#12151C);
+  --card:#14171D; --card2:#1B1F27;               /* back-comp aliases */
+  --surface:var(--surface-1);                    /* back-comp alias */
+  --track:#2C323C;                               /* ring tracks (was invisible #20242C) */
+  /* ---- ink (ink3 raised off WCAG fail; ink4 = ornament-only) ---- */
+  --ink:#F3F5F8; --ink2:#9AA3B0; --ink3:#7B8493; --ink4:#828B99;
+  /* ---- gold + semantic accents (org reserved for FAT only) ---- */
+  --gold:#D4A857; --gold2:#F2CE85; --gold-deep:#B4801F; --org:#FF6B35; --grn:#46D07A; --teal:#2DD4BF; --red:#FF5C6A;
+  --night:#8E7CF0; --night2:#B7A7F5;             /* Ramadan / night hue */
+  --g-gold:linear-gradient(135deg,#F6D89A,#D9AE5C 46%,#B4801F);
+  --g-cal:linear-gradient(180deg,#FFFDF8,#F2CE85 52%,#C8952F);   /* calorie specular */
+  /* ---- type scale (~1.16), retires the 17 ad-hoc sizes ---- */
+  --fs-100:11px; --fs-200:12px; --fs-300:13px; --fs-400:14px; --fs-500:16px; --fs-600:20px; --fs-700:24px;
+  --fs-stat-sm:22px; --fs-stat:26px; --fs-cal:clamp(56px,17vw,90px); --fs-hero:clamp(44px,14vw,90px);
+  --fw-body:400; --fw-med:600; --fw-semi:700; --fw-bold:800; --fw-black:900;
+  --tr-caps:.16em; --tr-caps-hero:.2em; --tr-label:.02em;
+  --lh-display:.92; --lh-tight:1.12; --lh-snug:1.35; --lh-body:1.6;
+  --ff-display:'Anton','Cairo',sans-serif;
+  /* ---- spacing (4/8) ---- */
+  --s-05:2px; --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:20px; --s-6:24px; --s-7:32px; --s-8:40px; --s-9:48px; --s-10:64px;
+  --gutter:20px; --gap-grid:12px; --gap-chips:8px;
+  /* ---- radii (concentric) ---- */
+  --r-xs:8px; --r-sm:10px; --r-md:12px; --r-lg:16px; --r-xl:20px; --r-pill:999px; --r:20px;
+  /* ---- elevation (warm-black, top light-catch) ---- */
+  --e1:0 1px 0 0 rgba(255,255,255,.04) inset,0 6px 16px -10px rgba(6,4,1,.72);
+  --e2:0 1px 0 0 rgba(255,255,255,.07) inset,0 16px 34px -18px rgba(6,4,1,.82);
+  --e3:0 1px 0 0 rgba(255,255,255,.09) inset,0 26px 50px -16px rgba(6,4,1,.8),0 0 0 1px rgba(212,168,87,.06);
+  --elev:var(--e1);                              /* back-comp alias */
+  /* ---- motion ---- */
+  --e-snap:cubic-bezier(.4,0,.2,1); --e-smooth:cubic-bezier(.16,1,.3,1); --e-spring:cubic-bezier(.34,1.56,.64,1); --ease-ring:cubic-bezier(.22,1,.36,1);
+  --d-press:90ms; --d-ui:140ms; --d-reveal:720ms; --d-count:1100ms;
+}
+*{box-sizing:border-box}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:2px;border-radius:4px}
+.ck:focus-visible,.exn:focus-visible,.exvid:focus-visible,.mswap:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:'Inter','Segoe UI',system-ui,sans-serif;line-height:1.5;
+  -webkit-tap-highlight-color:transparent;overflow-x:hidden;padding-bottom:env(safe-area-inset-bottom);
+  background:var(--bg);
+  font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss01','calt' 1}
+/* single gold key light, composited once (no scroll-repaint) */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(88% 56% at 78% -12%,rgba(214,170,90,.22),transparent 55%),
+    radial-gradient(72% 50% at 12% 108%,rgba(45,212,191,.05),transparent 62%);}
+/* prose keeps proportional figures + comfortable leading */
+.tag,.quote,.sub,.bknote,.disc,.coachbar,.fastbar{font-variant-numeric:normal}
+.coachbar,.fastbar,.sub,.bknote,.disc{line-height:1.5}
+::selection{background:rgba(212,168,87,.35);color:#fff}
+::-webkit-scrollbar{width:9px}::-webkit-scrollbar-thumb{background:#232833;border-radius:99px}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px 110px}
+.anton{font-family:var(--ff-display);font-weight:400;letter-spacing:.5px}
+.langbtn{position:fixed;top:calc(12px + env(safe-area-inset-top));right:14px;z-index:95;display:flex;gap:2px;background:rgba(16,18,22,.82);border:1px solid var(--line2);border-radius:999px;padding:3px;backdrop-filter:blur(8px)}
+[dir=rtl] .langbtn{right:auto;left:14px}
+.langbtn button{font-family:'Inter',sans-serif;font-weight:800;font-size:12px;border:0;background:transparent;color:var(--ink3);padding:6px 12px;border-radius:999px;cursor:pointer;transition:.2s}
+.langbtn button.on{background:var(--g-gold);color:#0A0B0E}
+[dir=rtl] body{font-family:'Cairo','Segoe UI',Tahoma,system-ui,sans-serif;line-height:1.7}
+[dir=rtl] .hero h1{font-family:'Cairo',sans-serif;font-weight:900;line-height:1.12;font-size:clamp(34px,11vw,66px)}
+/* Arabic: kill ALL Latin letter-spacing (tracking severs Arabic joins) + un-italic the quote */
+[dir=rtl] .kick,[dir=rtl] .eyebrow,[dir=rtl] .bignum .lbl,[dir=rtl] .bignum .n .u,[dir=rtl] .sesst,
+[dir=rtl] .quote small,[dir=rtl] .mac .l,[dir=rtl] #rest .rl,[dir=rtl] .mring .ctr .s,[dir=rtl] .cta,
+[dir=rtl] .gen,[dir=rtl] .hintline,[dir=rtl] .streak,[dir=rtl] .scrollhint,[dir=rtl] .chip,[dir=rtl] h2,
+[dir=rtl] .exlbl,[dir=rtl] .ccal .lbl,[dir=rtl] .cwm,[dir=rtl] .cchip,[dir=rtl] .cmac span,[dir=rtl] .cfoot,[dir=rtl] .warmup-h,[dir=rtl] .lsech,[dir=rtl] .viewnav button,[dir=rtl] .callbl{letter-spacing:0}
+[dir=rtl] .quote{font-style:normal}
+[dir=rtl] .logstrip .last{margin-right:0;margin-left:auto}
+
+/* ===== HERO ===== */
+.hero{position:relative;min-height:92vh;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  text-align:center;padding:40px 20px;overflow:hidden}
+/* cinematic vignette (NOT a 2nd gold key — the body::before wash is the single key light) */
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(125% 95% at 50% 38%,transparent 52%,rgba(0,0,0,.5))}
+.grain{position:absolute;inset:0;opacity:.04;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.mark{width:74px;height:74px;border-radius:var(--r-xl);display:grid;place-items:center;margin-bottom:26px;
+  background:linear-gradient(180deg,#1A1E26,#111318);border:1px solid var(--line2);
+  animation:floaty 4s ease-in-out infinite, markglow 4s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes markglow{0%,100%{box-shadow:0 0 34px -10px rgba(212,168,87,.45),var(--e3)}50%{box-shadow:0 0 54px -6px rgba(212,168,87,.72),var(--e3)}}
+.mark svg{width:44px;height:44px}
+.kick{font-size:12px;font-weight:800;letter-spacing:4px;color:var(--gold);margin-bottom:16px;opacity:.9}
+.hero h1{font-family:'Anton',sans-serif;font-size:var(--fs-hero);line-height:var(--lh-display);margin:0;letter-spacing:-.01em;text-transform:uppercase;
+  background:linear-gradient(180deg,#FFFBF3,#E7E0D4 55%,#B7B1A6);-webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 2px 40px rgba(212,168,87,.18)}
+.hero h1 .go{background:var(--g-gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .tag{font-weight:700;font-size:clamp(15px,4.4vw,20px);margin:16px 0 0;color:var(--ink2)}
+.hero .tag b{color:var(--ink)}
+.quote{min-height:58px;margin:26px auto 0;max-width:34ch;font-size:16px;font-weight:600;color:var(--gold2);transition:opacity .5s;line-height:1.55;font-style:italic}
+.quote small{display:block;font-style:normal;color:var(--ink3);font-weight:800;font-size:11px;margin-top:6px;letter-spacing:2px}
+.cta{margin-top:34px;font-family:inherit;font-weight:800;font-size:16px;color:#0A0B0E;background:var(--g-gold);
+  border:0;border-radius:16px;padding:16px 34px;cursor:pointer;letter-spacing:.3px;
+  box-shadow:0 14px 30px -10px rgba(212,168,87,.6);transition:transform .15s,box-shadow .2s}
+.cta:hover{box-shadow:0 18px 40px -10px rgba(212,168,87,.75)}.cta:active{transform:scale(.96)}
+.scrollhint{position:absolute;bottom:26px;left:0;right:0;color:var(--ink3);font-size:11px;font-weight:700;letter-spacing:2px;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0);opacity:.6}50%{transform:translateY(6px);opacity:1}}
+
+.sec{margin-top:44px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:2.5px;color:var(--gold);margin:0 0 8px}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--g-gold);border-radius:2px}
+h2{font-weight:900;font-size:24px;margin:0 0 4px;letter-spacing:-.4px}
+.sub{color:var(--ink2);font-size:14px;margin:2px 0 18px}
+
+/* ===== INBODY CARD ===== */
+.ibcard{position:relative;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-xl);padding:var(--gutter);box-shadow:var(--e2);overflow:hidden}
+.scanline{position:absolute;left:0;right:0;height:120px;pointer-events:none;opacity:0;z-index:5;
+  background:linear-gradient(180deg,transparent,rgba(212,168,87,.22),transparent);box-shadow:0 0 30px 6px rgba(212,168,87,.25)}
+.ibcard.scanning .scanline{opacity:1;animation:scan 1.25s ease-in-out}
+@keyframes scan{0%{top:-120px}100%{top:100%}}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:var(--fs-200);font-weight:var(--fw-semi);color:var(--ink2);margin:0 0 6px}
+.field label .opt{color:var(--ink4);font-weight:var(--fw-med);font-size:var(--fs-100)}
+/* font-size 16px is REQUIRED — anything less triggers iOS focus-zoom on the phone */
+.field input,.field select{width:100%;background:#0C0E12;border:1px solid var(--line);border-radius:var(--r-md);color:var(--ink);
+  font-family:inherit;font-weight:var(--fw-semi);font-size:16px;padding:12px;transition:border-color .2s,box-shadow .2s}
+.field input:focus,.field select:focus{outline:0;border-color:var(--gold2);box-shadow:0 0 0 3px rgba(242,206,133,.22),0 0 18px -6px rgba(212,168,87,.5)}
+.field input::placeholder{color:var(--ink4);font-weight:var(--fw-med)}
+.seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.gen{width:100%;margin-top:6px;font-family:inherit;font-weight:800;font-size:16px;color:#0A0B0E;background:var(--g-gold);
+  border:0;border-radius:14px;padding:16px;cursor:pointer;letter-spacing:.3px;box-shadow:0 12px 26px -10px rgba(212,168,87,.6);transition:transform .15s}
+.gen:active{transform:scale(.97)}
+.hintline{font-size:12px;color:var(--ink3);margin-top:10px;text-align:center;letter-spacing:.3px}
+
+/* ===== RESULT ===== */
+#result{margin-top:22px;display:none}
+#result.show{display:flex;flex-direction:column;gap:var(--s-4)}   /* the result column owns vertical rhythm */
+/* transform-only reveal — opacity stays 1 so content can NEVER get stuck invisible
+   (a frozen animation clock only leaves it a few px lower, never blank) */
+.rv{transform:translateY(14px);animation:rvin .6s var(--e-smooth) forwards}
+@keyframes rvin{from{transform:translateY(14px)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.rv{animation:none;transform:none}}
+.coachbar{display:flex;align-items:center;gap:13px;background:linear-gradient(135deg,rgba(212,168,87,.14),rgba(212,168,87,.03));
+  border:1px solid rgba(212,168,87,.3);border-radius:var(--r-lg);padding:15px 16px;box-shadow:var(--e2);font-size:var(--fs-500);line-height:1.45}
+.coachbar .em{width:40px;height:40px;flex:0 0 auto;border-radius:var(--r-md);background:rgba(212,168,87,.12);display:grid;place-items:center;color:var(--gold2)}
+.coachbar .em .ic{width:22px;height:22px}
+.coachnote{font-size:var(--fs-200);color:var(--ink2);margin-top:3px;line-height:1.4}
+.streak.zero{color:var(--ink2);background:linear-gradient(135deg,rgba(212,168,87,.1),rgba(212,168,87,.02));border-color:rgba(212,168,87,.28)}
+.streak.zero .ic{color:var(--gold)}
+/* living streak flame — gently breathes so the status feels alive */
+.streak .ic{animation:flick 2.6s ease-in-out infinite;transform-origin:center bottom}
+@keyframes flick{0%,100%{transform:scale(1) rotate(-1.5deg);opacity:.9}50%{transform:scale(1.14) rotate(1.5deg);opacity:1}}
+/* PR celebration — a logged new best flashes the row gold */
+.logstrip.prflash{animation:prflash 1.4s ease;border-radius:var(--r-xs)}
+@keyframes prflash{0%,16%{background:rgba(212,168,87,.16);box-shadow:inset 0 0 0 1px rgba(212,168,87,.45),0 0 18px -4px rgba(212,168,87,.5)}100%{background:transparent;box-shadow:none}}
+/* icon utility */
+.ic{width:1.05em;height:1.05em;flex:0 0 auto;vertical-align:-.15em}
+.coachbar b{color:var(--gold2)}
+.bignum{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-xl);padding:24px 22px;text-align:center;box-shadow:var(--e2);position:relative;overflow:hidden}
+.bignum::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:var(--g-gold)}
+/* one-shot specular sweep across the calorie hero on reveal */
+.bignum::before{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.10),transparent);transform:skewX(-18deg);animation:sweep 1.15s var(--e-smooth) .25s 1}
+@keyframes sweep{to{left:130%}}
+.bignum .lbl{font-size:var(--fs-200);font-weight:var(--fw-semi);letter-spacing:var(--tr-caps);color:var(--gold);text-transform:uppercase}
+.bignum .n{font-family:var(--ff-display);font-size:var(--fs-cal);line-height:1;margin:6px 0 2px;letter-spacing:-.01em;
+  background:var(--g-cal);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.bignum .n.lit{animation:forge .6s var(--e-smooth)}
+@keyframes forge{0%{filter:brightness(2.2) blur(1.5px)}60%{filter:brightness(1.12) blur(0)}100%{filter:none}}
+.bignum .n .u{font-size:.3em;color:var(--ink3);-webkit-text-fill-color:var(--ink3);letter-spacing:1px}
+.bignum .goal{font-size:var(--fs-300);font-weight:var(--fw-semi);color:var(--ink2)}
+.macros{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap-grid)}
+.mac{background:var(--surface-1);border:1px solid var(--line);border-radius:var(--r-lg);padding:16px 8px;text-align:center;box-shadow:var(--e1)}
+.mac .ring{width:74px;height:74px;margin:0 auto 8px;transform:rotate(-90deg)}
+.mac .ring circle{fill:none;stroke-width:8;stroke-linecap:round}
+.mac .ring .bg{stroke:var(--track)}
+.mac .v{font-family:var(--ff-display);font-size:var(--fs-stat);font-variant-numeric:tabular-nums}
+.mac .l{font-size:var(--fs-100);font-weight:var(--fw-semi);color:var(--ink3);margin-top:2px;letter-spacing:var(--tr-label)}
+.mac.p .v{color:var(--gold2)} .mac.c .v{color:var(--teal)} .mac.f .v{color:var(--org)}
+/* soft colored glow tracing each ring arc */
+.mac.p .ring .fg{filter:drop-shadow(0 0 4px rgba(242,206,133,.55))}
+.mac.c .ring .fg{filter:drop-shadow(0 0 4px rgba(45,212,191,.5))}
+.mac.f .ring .fg{filter:drop-shadow(0 0 4px rgba(255,107,53,.5))}
+/* macro calorie-share split bar under the calorie hero */
+.msplit{display:flex;gap:2px;height:10px;border-radius:var(--r-pill);overflow:hidden;background:var(--track);margin:16px 2px 8px}
+.msplit i{display:block;min-width:3px}
+.mspleg{font-size:var(--fs-100);font-weight:var(--fw-semi);color:var(--ink3);letter-spacing:var(--tr-label);font-variant-numeric:tabular-nums}
+/* ===== ARISE identity card ===== */
+.arisecard{position:relative;overflow:hidden;isolation:isolate;border-radius:var(--r-xl);padding:20px 20px 16px;
+  background:linear-gradient(180deg,#181c24,#0e1116);box-shadow:0 26px 50px -22px rgba(6,4,1,.9);
+  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .18s ease;transform-style:preserve-3d;will-change:transform}
+.arisecard::before{content:"";position:absolute;inset:0;border-radius:var(--r-xl);padding:1px;pointer-events:none;z-index:3;
+  background:linear-gradient(160deg,rgba(242,206,133,.7),rgba(212,168,87,.15) 40%,rgba(0,0,0,.4) 75%,rgba(242,206,133,.35));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.arisecard .cfoil{position:absolute;inset:0;z-index:2;pointer-events:none;mix-blend-mode:screen;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,248,230,.5) 46%,rgba(212,168,87,.2) 54%,transparent 68%);
+  background-size:250% 250%;background-position:var(--mx,50%) var(--my,40%);animation:cfsweep 1.5s var(--e-smooth) .3s 1}
+@keyframes cfsweep{0%{background-position:130% 0}100%{background-position:var(--mx,50%) var(--my,40%)}}
+.arisecard>*{position:relative;z-index:2}
+.ctop{display:flex;align-items:center;gap:10px}
+.cmk{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(180deg,#1A1E26,#111318);border:1px solid var(--line2)}
+.cmk svg{width:20px;height:20px}
+.cwm{font-family:var(--ff-display);font-size:22px;letter-spacing:2px;background:var(--g-gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cserial{margin-inline-start:auto;font-size:10px;font-weight:800;letter-spacing:1.5px;color:var(--ink4);font-variant-numeric:tabular-nums}
+.crule{height:1px;background:linear-gradient(90deg,transparent,rgba(212,168,87,.4),transparent);margin:14px 0 2px}
+.ccal{text-align:center;margin:6px 0 2px}
+.ccal .lbl{font-size:10px;font-weight:800;letter-spacing:2.5px;color:var(--gold);text-transform:uppercase}
+.ccal .cal{font-family:var(--ff-display);font-size:clamp(56px,17vw,74px);line-height:.95;background:var(--g-cal);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.ccal .cal.lit{animation:forge .6s var(--e-smooth)}
+.ccal .u{font-size:10px;font-weight:800;letter-spacing:1.5px;color:var(--ink4)}
+.arisecard .msplit{margin:12px 2px 0}
+.cmacs{display:flex;gap:8px;margin:12px 0 2px}
+.cmac{flex:1;text-align:center;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px;padding:8px 4px}
+.cmac b{display:block;font-family:var(--ff-display);font-size:18px;font-variant-numeric:tabular-nums}
+.cmac.p b{color:var(--gold2)}.cmac.c b{color:var(--teal)}.cmac.f b{color:var(--org)}
+.cmac span{font-size:9px;font-weight:800;letter-spacing:.5px;color:var(--ink4);text-transform:uppercase}
+.cchips{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.cchip{font-size:10px;font-weight:800;letter-spacing:.5px;padding:5px 11px;border-radius:var(--r-pill);background:rgba(212,168,87,.12);border:1px solid rgba(212,168,87,.3);color:var(--gold2);text-transform:uppercase}
+.cfoot{margin-top:12px;text-align:center;font-size:10.5px;color:var(--ink4);font-weight:600}
+/* per-meal protein tag + result header + session hint */
+.mp{font-size:var(--fs-100);font-weight:var(--fw-bold);color:var(--gold2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.reshead h2{margin:0}
+.sesshint{font-size:var(--fs-100);font-weight:var(--fw-med);color:var(--ink3);margin:0 0 10px}
+/* warm-up / mobility block — teal = "prep, not working sets" */
+.warmup{display:flex;gap:10px;background:rgba(45,212,191,.07);border:1px solid rgba(45,212,191,.22);border-radius:var(--r-md);padding:11px 12px;margin:0 0 12px}
+.warmup>.ic{width:18px;height:18px;color:var(--teal);margin-top:1px}
+.warmup-h{font-size:var(--fs-200);font-weight:var(--fw-bold);color:var(--teal);letter-spacing:var(--tr-label);text-transform:uppercase;margin-bottom:4px}
+.warmup ul{margin:0;padding-inline-start:16px;display:flex;flex-direction:column;gap:2px}
+.warmup li{font-size:var(--fs-300);color:var(--ink2);line-height:1.45}
+/* which-split-and-why guidance */
+.splitwhy{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:var(--fs-300);color:var(--ink2);line-height:1.5}
+.splitwhy b{color:var(--gold2);font-weight:var(--fw-bold)}
+/* weekly shopping + meal-prep */
+.shop{padding:0}
+.shop summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:16px;font-size:var(--fs-400);font-weight:var(--fw-bold)}
+.shop summary::-webkit-details-marker{display:none}
+.shop summary .ic{width:18px;height:18px;color:var(--gold)}
+.shop[open] summary{padding-bottom:6px}
+.shopbody{padding:0 16px 16px}
+.shopsub{font-size:var(--fs-200);color:var(--ink3);margin:0 0 12px;line-height:1.5}
+.shopcat{margin-bottom:12px}
+.shoplist{list-style:none;margin:6px 0 0;padding:0}
+.shoplist li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid rgba(37,42,51,.6);font-size:var(--fs-300)}
+.shoplist li:last-child{border:0}
+.shoplist li span{color:var(--ink2)} .shoplist li b{color:var(--gold2);font-variant-numeric:tabular-nums;font-weight:var(--fw-bold);white-space:nowrap}
+.prep{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+.preplist{margin:6px 0 0;padding-inline-start:20px;display:flex;flex-direction:column;gap:6px}
+.preplist li{font-size:var(--fs-300);color:var(--ink2);line-height:1.5}
+.focus{background:var(--surface-1);border:1px solid var(--line);border-radius:var(--r-lg);padding:16px;box-shadow:var(--e1)}
+.focus h4{margin:0 0 10px;font-size:var(--fs-400);font-weight:var(--fw-bold);display:flex;align-items:center;gap:8px}
+.focus h4 .ic{width:18px;height:18px;color:var(--gold)} .focus h4>span{min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:var(--gap-chips)}
+.chip{font-size:var(--fs-200);font-weight:var(--fw-bold);padding:8px 13px;border-radius:var(--r-md);border:1px solid transparent}
+.chip.up{background:rgba(70,208,122,.12);color:var(--grn);border-color:rgba(70,208,122,.3)}
+.chip.hold{background:rgba(212,168,87,.12);color:var(--gold2);border-color:rgba(212,168,87,.3)}
+.chip.none{background:var(--card2);color:var(--ink4)}
+.mrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid rgba(37,42,51,.7)}
+.mrow:last-child{border:0}
+.mrow small{display:block;color:var(--ink2);font-size:var(--fs-300);margin-top:2px}
+.mrow b{font-size:var(--fs-400)}
+.mk{font-weight:var(--fw-bold);font-size:var(--fs-200);color:var(--gold2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.fastbar{background:linear-gradient(135deg,rgba(142,124,240,.16),rgba(142,124,240,.03));border:1px solid rgba(142,124,240,.34);border-radius:var(--r-lg);padding:14px 16px;font-size:var(--fs-300);line-height:1.6;box-shadow:var(--e2)}
+.fastbar b{color:var(--night2)}
+.mright{display:flex;align-items:center;gap:9px;flex:0 0 auto}
+.mswap{font-family:inherit;font-weight:var(--fw-bold);font-size:var(--fs-100);color:var(--gold2);background:rgba(212,168,87,.10);border:1px solid rgba(212,168,87,.3);border-radius:var(--r-xs);min-height:40px;padding:0 11px;display:inline-flex;align-items:center;gap:4px;cursor:pointer;white-space:nowrap;transition:transform .12s,background .2s}
+.mswap:hover{background:rgba(212,168,87,.18)} .mswap:active{transform:scale(.92) rotate(-15deg)}
+.mswap .sc{color:var(--ink3);font-size:10px}
+.sess{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+.sesst{font-size:var(--fs-200);font-weight:var(--fw-bold);color:var(--gold);margin-bottom:6px;letter-spacing:var(--tr-label);text-transform:uppercase}
+.erow{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid rgba(37,42,51,.6);font-size:var(--fs-300);font-weight:var(--fw-med)}
+.erow:last-child{border:0}
+.erow i{color:var(--ink3);font-style:normal;font-size:var(--fs-100)}
+.exn{font:inherit;color:inherit;background:0;border:0;padding:0;margin:0;cursor:pointer;display:inline-flex;align-items:center;gap:4px;text-align:start;border-bottom:1px dotted rgba(212,168,87,.5)}
+.exn .ic{width:12px;height:12px;color:var(--gold);opacity:.7;flex:0 0 auto}
+.exn:active{color:var(--gold2)}
+.excard.flash{animation:exflash 1.5s ease}
+@keyframes exflash{0%,15%{box-shadow:0 0 0 2px var(--gold2),0 0 24px -4px rgba(212,168,87,.7)}100%{box-shadow:var(--e1)}}
+.erow b{color:var(--gold2);font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:var(--fw-bold)}
+.er-r{display:flex;align-items:center;gap:9px;flex:0 0 auto}
+.exvid{width:44px;height:44px;border-radius:var(--r-xs);display:grid;place-items:center;background:rgba(255,92,106,.12);border:1px solid rgba(255,92,106,.32);color:#FF7A86;font-size:13px;text-decoration:none;transition:.15s;flex:0 0 auto}
+.exvid:hover{border-color:var(--red);color:#fff;background:var(--red)} .exvid:active{transform:scale(.9)}
+.logstrip{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:2px 0 11px;border-bottom:1px solid rgba(37,42,51,.55)}
+.logstrip:last-child{border-bottom:0}
+.logstrip .last{color:var(--ink3);font-size:var(--fs-100);margin-right:auto}
+.logstrip .last b{color:var(--gold2);font-weight:var(--fw-bold);font-variant-numeric:tabular-nums}
+/* 16px font kills iOS focus-zoom; 44px min-height for sweaty one-handed logging */
+.logstrip input{width:58px;min-height:44px;background:#0C0E12;border:1px solid var(--line);border-radius:var(--r-xs);color:var(--ink);font-family:inherit;font-weight:var(--fw-bold);font-size:16px;padding:8px 6px;text-align:center;font-variant-numeric:tabular-nums;transition:border-color .2s}
+.logstrip input:focus{outline:0;border-color:var(--teal)}
+.logstrip .x{color:var(--ink3);font-weight:var(--fw-bold)}
+.logstrip .save{background:var(--g-gold);color:#0A0B0E;border:0;border-radius:var(--r-xs);min-height:44px;font-family:inherit;font-weight:var(--fw-bold);font-size:var(--fs-200);padding:0 14px;cursor:pointer;transition:transform .12s}
+.logstrip .save:active{transform:scale(.94)}
+.logstrip .fb{flex-basis:100%;font-weight:var(--fw-bold);font-size:var(--fs-100);min-height:1px}
+.logstrip .fb.up{color:var(--grn)} .logstrip .fb.same{color:var(--ink3)}
+#rest{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(140px);z-index:80;
+  background:var(--surface-2);border:1px solid var(--line2);border-radius:var(--r-lg);box-shadow:var(--e3);
+  padding:12px 14px;display:flex;align-items:center;gap:14px;transition:transform .38s var(--e-spring)}
+#rest.on{transform:translateX(-50%) translateY(0)}
+#rest .rl{font-size:var(--fs-100);font-weight:var(--fw-bold);letter-spacing:var(--tr-caps);color:var(--ink3)}
+#rest .rt{font-family:var(--ff-display);font-size:var(--fs-stat);color:var(--gold2);font-variant-numeric:tabular-nums;line-height:1}
+#rest button{font-family:inherit;font-weight:var(--fw-bold);font-size:var(--fs-200);border:0;border-radius:var(--r-sm);min-height:40px;padding:0 13px;cursor:pointer;background:var(--card2);color:var(--ink)}
+#rest button.skip{background:var(--g-gold);color:#0A0B0E}
+.streak{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(135deg,rgba(255,107,53,.16),rgba(255,107,53,.03));border:1px solid rgba(255,107,53,.32);border-radius:var(--r-pill);padding:6px 13px;font-weight:var(--fw-bold);font-size:var(--fs-300);color:#FF8A4C;margin-bottom:12px;font-variant-numeric:tabular-nums}
+.mission{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.mring{position:relative;width:100px;height:100px;flex:0 0 auto;margin:0 auto}
+.mring svg{width:100px;height:100px;transform:rotate(-90deg)}
+.mring circle{fill:none;stroke-width:9;stroke-linecap:round}
+.mring .bg{stroke:var(--track)}
+.mring .fg{stroke:url(#mg);stroke-dasharray:283;stroke-dashoffset:283;transition:stroke-dashoffset .95s var(--ease-ring)}
+.mring .ctr{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.mring .ctr .p{font-family:var(--ff-display);font-size:var(--fs-stat-sm);color:var(--gold2);font-variant-numeric:tabular-nums}
+.mring .ctr .s{font-size:10px;font-weight:var(--fw-bold);color:var(--ink3);letter-spacing:var(--tr-label);margin-top:2px}
+.checks{flex:1;min-width:220px}
+.ck{display:flex;align-items:center;gap:11px;padding:10px 0;border-bottom:1px solid rgba(37,42,51,.6);cursor:pointer;user-select:none}
+.ck:last-child{border:0}
+.ck .box{width:23px;height:23px;border-radius:7px;border:2px solid var(--ink3);flex:0 0 auto;display:grid;place-items:center;transition:.2s}
+.ck .box svg{opacity:0;transform:scale(.5);transition:.2s}
+.ck.on .box{background:var(--grn);border-color:var(--grn);box-shadow:0 0 12px -2px rgba(70,208,122,.6)} .ck.on .box svg{opacity:1;transform:scale(1)}
+.ck.on .t{color:var(--ink3);text-decoration:line-through}
+.ck .t{flex:1;font-size:var(--fs-300);font-weight:var(--fw-med)} .ck .em{width:22px;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;color:var(--ink2)}
+.ck .em .ic{width:18px;height:18px} .ck.on .em{color:var(--grn)}
+.streak .ic{width:15px;height:15px} .mswap .ic{width:14px;height:14px} .exvid .ic{width:17px;height:17px}
+.bk{background:var(--surface-1);border:1px solid var(--line);border-radius:var(--r-xl);overflow:hidden;box-shadow:var(--e1)}
+.bk summary{list-style:none;cursor:pointer;padding:16px;font-weight:var(--fw-bold);font-size:var(--fs-500)}
+.bk summary::-webkit-details-marker{display:none}
+.bkin{padding:0 16px 16px}
+.bknote{font-size:var(--fs-300);color:var(--ink2);margin:0 0 12px}
+.bkgrid{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap-grid);margin-bottom:10px}
+.bkbtn{font-family:inherit;font-weight:var(--fw-bold);font-size:var(--fs-200);min-height:44px;padding:0 8px;border-radius:var(--r-md);border:1px solid var(--line);background:var(--card2);color:var(--ink);cursor:pointer;text-align:center;display:flex;align-items:center;justify-content:center;transition:transform .12s}
+.bkbtn:active{transform:scale(.97)}
+.bkbtn.go{background:var(--g-gold);color:#0A0B0E;border-color:transparent}
+.bkbtn.armed{background:linear-gradient(135deg,#FF8A4C,#FF5A24);color:#0A0B0E;border-color:transparent}
+.bkta{width:100%;min-height:72px;background:#0C0E12;border:1px solid var(--line);border-radius:var(--r-md);color:var(--ink2);font-family:monospace;font-size:12px;padding:10px;resize:vertical;direction:ltr}
+.bkmsg{font-weight:var(--fw-bold);font-size:var(--fs-200);margin-top:8px;min-height:1em}
+.bkmsg.ok{color:var(--grn)} .bkmsg.warn{color:var(--red)}
+.rate{display:flex;justify-content:space-between;align-items:center;background:var(--surface-1);border:1px solid var(--line);border-radius:var(--r-lg);padding:14px 16px;font-size:var(--fs-300);font-weight:var(--fw-med);color:var(--ink2);box-shadow:var(--e1)}
+.rate b{color:var(--ink);font-variant-numeric:tabular-nums}
+.disc{color:var(--ink4);font-size:var(--fs-100);text-align:center;margin-top:22px;line-height:1.7}
+.confetti{position:fixed;top:-10px;width:9px;height:14px;z-index:99;pointer-events:none;border-radius:2px}
+/* ===== view nav (Plan / Learn) ===== */
+.viewnav{position:fixed;top:calc(12px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:95;display:flex;gap:2px;background:rgba(16,18,22,.82);border:1px solid var(--line2);border-radius:999px;padding:3px;backdrop-filter:blur(8px)}
+.viewnav button{font-family:'Inter',sans-serif;font-weight:800;font-size:12px;border:0;background:transparent;color:var(--ink3);padding:6px 16px;border-radius:999px;cursor:pointer;transition:.2s;min-height:32px}
+.viewnav button.on{background:var(--g-gold);color:#0A0B0E}
+[dir=rtl] .viewnav button{font-family:'Cairo',sans-serif}
+/* ===== learn view ===== */
+.learnview{padding-top:64px}
+.lintro{margin:6px 0 20px}
+.lsec{margin-bottom:24px}
+.lsech{display:flex;align-items:center;gap:10px;font-size:var(--fs-600);font-weight:var(--fw-black);margin:0 0 12px;letter-spacing:-.3px}
+.lcount{font-size:var(--fs-200);font-weight:var(--fw-bold);color:var(--gold);background:rgba(212,168,87,.12);border:1px solid rgba(212,168,87,.3);border-radius:var(--r-pill);padding:2px 9px}
+.excard{background:var(--surface-1);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--e1);padding:14px;margin-bottom:12px}
+.exhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.exhead h3{margin:0;font-size:var(--fs-500);font-weight:var(--fw-bold)}
+.exbody{display:flex;gap:14px;align-items:flex-start}
+.exfig{flex:0 0 44%;max-width:200px;text-align:center}
+.exinfo{flex:1;min-width:0}
+.mchips{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-top:8px}
+.mchip{font-size:var(--fs-100);font-weight:var(--fw-bold);padding:3px 8px;border-radius:var(--r-pill);background:rgba(212,168,87,.12);color:var(--gold2);border:1px solid rgba(212,168,87,.3)}
+.mchip.sec{background:rgba(154,163,176,.08);color:var(--ink2);border-color:var(--line)}
+.exwhy{margin:0 0 10px;font-size:var(--fs-300);color:var(--ink);line-height:1.5}
+.exlbl{font-size:var(--fs-100);font-weight:var(--fw-bold);letter-spacing:var(--tr-caps);text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.excues ul{margin:0 0 10px;padding-inline-start:16px;display:flex;flex-direction:column;gap:3px}
+.excues li{font-size:var(--fs-300);color:var(--ink2);line-height:1.45}
+.exmis{display:flex;gap:8px;align-items:flex-start;background:rgba(255,92,106,.08);border:1px solid rgba(255,92,106,.24);border-radius:var(--r-md);padding:9px 11px;font-size:var(--fs-300);color:var(--ink2);line-height:1.45}
+.exmis .ic{width:16px;height:16px;color:var(--red);flex:0 0 auto;margin-top:2px}
+.exmis b{color:#FF8A93}
+.mfig{width:100%;max-width:190px;height:auto}
+.mfig .bd{fill:#1b1f27;stroke:#2a3140;stroke-width:1}
+.mfig .m.pri *{fill:var(--gold2)} .mfig .m.pri{filter:drop-shadow(0 0 4px rgba(212,168,87,.55))}
+.mfig .m.sec *{fill:rgba(212,168,87,.32)}
+.figl{fill:var(--ink4);font-size:8px;font-weight:700;letter-spacing:2px;text-anchor:middle;font-family:'Inter',sans-serif}
+@media (max-width:430px){.exbody{flex-direction:column}.exfig{flex-basis:auto;max-width:180px;margin:0 auto}}
+/* let users select/copy their own plan text (backup/export pillar) */
+.mrow,.erow,.logstrip,.rate,.bignum,.bkta{user-select:text;-webkit-user-select:text}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.05ms!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="langbtn"><button data-l="ar">ع</button><button data-l="en" class="on">EN</button></div>
+<div class="viewnav"><button data-v="plan" class="on">Plan</button><button data-v="learn">Learn</button></div>
+
+<section class="hero">
+  <div class="grain"></div>
+  <div class="mark">
+    <svg viewBox="0 0 512 512" aria-hidden="true"><g fill="#D4A857"><rect x="96" y="226" width="320" height="60" rx="16"/><rect x="70" y="176" width="58" height="160" rx="18"/><rect x="36" y="196" width="40" height="120" rx="16"/><rect x="384" y="176" width="58" height="160" rx="18"/><rect x="436" y="196" width="40" height="120" rx="16"/></g></svg>
+  </div>
+  <div class="kick">A NEW ERA OF TRAINING</div>
+  <h1 class="anton"><span class="go">ARISE</span></h1>
+  <div class="tag"><b>Your plan calibrates to your body</b> — not a guess.</div>
+  <div class="quote" id="quote"></div>
+  <button class="cta" id="startBtn">Build My Plan →</button>
+  <div class="scrollhint">SCROLL ⌄</div>
+</section>
+
+<div class="wrap" id="plan">
+  <section class="sec" id="inbody">
+    <span class="eyebrow">THE INBODY BRIDGE</span>
+    <h2>Turn your scan into a living plan</h2>
+    <p class="sub">Enter your numbers — from your gym's InBody, or an estimate. Your plan calibrates to your exact body.</p>
+
+    <div class="ibcard" id="ibcard">
+      <div class="scanline"></div>
+      <div class="grid2">
+        <div class="field"><label>Weight (kg)</label><input id="f-weight" type="number" inputmode="decimal" placeholder="75.9" value="75.9"></div>
+        <div class="field"><label>Body fat % <span class="opt">(optional)</span></label><input id="f-bf" type="number" inputmode="decimal" placeholder="13.7" value="13.7"></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label>Height (cm)</label><input id="f-height" type="number" inputmode="numeric" placeholder="175" value="175"></div>
+        <div class="field"><label>Age</label><input id="f-age" type="number" inputmode="numeric" placeholder="20" value="20"></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label>Sex</label><select id="f-sex"><option value="m">Male</option><option value="f">Female</option></select></div>
+        <div class="field"><label>Training days / week</label><select id="f-days"><option>2</option><option>3</option><option>4</option><option>5</option><option selected>6</option></select></div>
+      </div>
+      <div class="field"><label>Experience level</label><select id="f-level">
+        <option value="beginner">Beginner (&lt; 1 year)</option>
+        <option value="intermediate" selected>Intermediate (1–3 years)</option>
+        <option value="advanced">Advanced (3+ years)</option>
+      </select></div>
+      <div class="field"><label>Split style <span class="opt">(optional)</span></label><select id="f-split">
+        <option value="auto" selected>Auto — recommended for you</option>
+        <option value="fullbody">Full Body</option>
+        <option value="upperlower">Upper / Lower</option>
+        <option value="ppl">Push / Pull / Legs</option>
+        <option value="bro">Bro split (one muscle/day)</option>
+        <option value="arnold">Arnold split</option>
+      </select></div>
+      <div class="field"><label>Goal</label><select id="f-goal">
+        <option value="leanBulk" selected>Lean bulk — build clean muscle</option>
+        <option value="aggressiveBulk">Aggressive bulk</option>
+        <option value="recomp">Recomp — same weight, better body</option>
+        <option value="maintain">Maintain</option>
+        <option value="cut">Cut — lose fat</option>
+        <option value="aggressiveCut">Aggressive cut</option>
+      </select></div>
+      <div class="field"><label>Fasting 🌙 <span class="opt">(optional)</span></label><select id="f-fasting">
+        <option value="none" selected>Not fasting</option>
+        <option value="ramadan">Ramadan (all month)</option>
+        <option value="sunnah">Sunnah fast (Mon &amp; Thu)</option>
+        <option value="if">Intermittent (16:8)</option>
+      </select></div>
+      <div class="field"><label>Segmental lean % <span class="opt">(optional — from InBody: arms / trunk / legs)</span></label>
+        <div class="seg3">
+          <input id="f-arms" type="number" inputmode="decimal" placeholder="Arms 114" value="114">
+          <input id="f-trunk" type="number" inputmode="decimal" placeholder="Trunk 109" value="109">
+          <input id="f-legs" type="number" inputmode="decimal" placeholder="Legs 105" value="105">
+        </div>
+      </div>
+      <button class="gen" id="genBtn">🔥 Read My Body → Build My Plan</button>
+      <div class="hintline">Deterministic · Offline · Your body data stays on your device</div>
+    </div>
+
+    <div id="result"></div>
+  </section>
+
+  <section class="sec">
+    <details class="bk">
+      <summary>☁️ Your data — backup &amp; transfer</summary>
+      <div class="bkin">
+        <p class="bknote">Your weights, streak and profile live on this device only. Back them up — or move them to another phone:</p>
+        <div class="bkgrid">
+          <button class="bkbtn" id="bkDownload">⬇️ Download backup</button>
+          <button class="bkbtn" id="bkCopy">📋 Copy my data</button>
+          <label class="bkbtn" for="bkFile">📂 Open backup file</label>
+          <button class="bkbtn go" id="bkApply">✅ Restore</button>
+        </div>
+        <input id="bkFile" type="file" accept="application/json,.json" hidden>
+        <textarea class="bkta" id="bkText" placeholder="Your data code appears here after Copy. Or paste a code from another device and tap Restore."></textarea>
+        <div class="bkmsg" id="bkMsg"></div>
+      </div>
+    </details>
+  </section>
+
+  <div class="disc">ℹ️ General educational content — not a substitute for a doctor or dietitian. These numbers are a starting point, recalibrated weekly from your results.</div>
+</div>
+
+<section id="learn" class="wrap learnview" hidden></section>
+
+<div id="rest"><div><div class="rl">REST</div><div class="rt" id="rtNum">2:00</div></div><button id="rtAdd">+30s</button><button class="skip" id="rtSkip">Done</button></div>
+
+<script>
+const REDUCE = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = id => document.getElementById(id);
+let _userTapped=false; addEventListener('pointerdown',()=>{_userTapped=true;},{once:true,passive:true});
+const vibrate = ms => { if(!_userTapped)return; try{ navigator.vibrate && navigator.vibrate(ms); }catch(e){} };
+
+/* ===== i18n (EN / AR) ===== */
+let LANG=(()=>{try{return localStorage.getItem('vg_lang')||'en';}catch(e){return'en';}})();
+const T={
+ kick:{en:'A NEW ERA OF TRAINING',ar:'جيل جديد من التمرين'},
+ h1:{en:'<span class="go">ARISE</span>',ar:'<span class="go">انهض</span>'},
+ tag:{en:'<b>Your plan calibrates to your body</b> — not a guess.',ar:'<b>خطتك تتعاير على جسمك</b> — مش تخمين.'},
+ cta:{en:'Build My Plan →',ar:'ابدأ خطتي ←'},
+ scroll:{en:'SCROLL ⌄',ar:'انزل ⌄'},
+ eyebrow:{en:'THE INBODY BRIDGE',ar:'جسر الإن-بادي'},
+ h2:{en:'Turn your scan into a living plan',ar:'حوّل قياسك لخطة حيّة'},
+ sub:{en:"Enter your numbers — from your gym's InBody, or an estimate. Your plan calibrates to your exact body.",ar:'دخّل أرقامك — من الإن-بادي بتاع جيمك أو تقريبي. الخطة تتعاير على جسمك بالظبط.'},
+ lWeight:{en:'Weight (kg)',ar:'الوزن (كجم)'}, lBf:{en:'Body fat %',ar:'نسبة الدهون %'},
+ optional:{en:'(optional)',ar:'(اختياري)'},
+ lHeight:{en:'Height (cm)',ar:'الطول (سم)'}, lAge:{en:'Age',ar:'السن'},
+ lSex:{en:'Sex',ar:'الجنس'}, male:{en:'Male',ar:'راجل'}, female:{en:'Female',ar:'ست'},
+ lDays:{en:'Training days / week',ar:'أيام التمرين / أسبوع'},
+ lLevel:{en:'Experience level',ar:'المستوى'},
+ lSplit:{en:'Split style',ar:'نظام السبليت'}, recommended:{en:'recommended for you',ar:'المرشّح ليك'},
+ sp_auto:{en:'Auto — recommended for you',ar:'تلقائي — المرشّح ليك'}, sp_fullbody:{en:'Full Body',ar:'فُل-بودي'}, sp_upperlower:{en:'Upper / Lower',ar:'أعلى / أسفل'}, sp_ppl:{en:'Push / Pull / Legs',ar:'دفع / سحب / رجل'}, sp_bro:{en:'Bro split (one muscle/day)',ar:'برو سبليت (عضلة/يوم)'}, sp_arnold:{en:'Arnold split',ar:'أرنولد سبليت'},
+ warmup:{en:'Warm-up · 5–10 min mobility',ar:'إحماء · 5–10 دقايق موبيليتي'},
+ beginner:{en:'Beginner (< 1 year)',ar:'مبتدئ (أقل من سنة)'}, intermediate:{en:'Intermediate (1–3 years)',ar:'متوسط (1–3 سنين)'}, advanced:{en:'Advanced (3+ years)',ar:'متقدم (+3 سنين)'},
+ lGoal:{en:'Goal',ar:'الهدف'},
+ g_leanBulk:{en:'Lean bulk — build clean muscle',ar:'لين بالك — عضل نضيف'}, g_aggressiveBulk:{en:'Aggressive bulk',ar:'بالك سريع'},
+ g_recomp:{en:'Recomp — same weight, better body',ar:'ريكومب — نفس الوزن، جسم أحسن'}, g_maintain:{en:'Maintain',ar:'تثبيت'},
+ g_cut:{en:'Cut — lose fat',ar:'تنشيف — تخسيس دهون'}, g_aggressiveCut:{en:'Aggressive cut',ar:'تنشيف سريع'},
+ lFasting:{en:'Fasting 🌙',ar:'الصيام 🌙'},
+ fast_none:{en:'Not fasting',ar:'مش صايم'}, fast_ramadan:{en:'Ramadan (all month)',ar:'رمضان (الشهر كله)'}, fast_sunnah:{en:'Sunnah fast (Mon & Thu)',ar:'صيام السنة (اتنين وخميس)'}, fast_if:{en:'Intermittent (16:8)',ar:'متقطّع (16:8)'},
+ lSeg:{en:'Segmental lean % (optional — from InBody: arms / trunk / legs)',ar:'التحليل القطاعي % (اختياري — من الإن-بادي: دراع / جذع / رجل)'},
+ gen:{en:'Read My Body → Build My Plan',ar:'اقرا جسمي ← طلّع خطتي'},
+ hint:{en:'Deterministic · Offline · Your body data stays on your device',ar:'حتمي · أوفلاين · بياناتك تفضل على موبايلك'},
+ navPlan:{en:'Plan',ar:'الخطة'}, navLearn:{en:'Learn',ar:'تعلّم'},
+ vFront:{en:'FRONT',ar:'أمام'}, vBack:{en:'BACK',ar:'خلف'},
+ vLearnEyebrow:{en:'EXERCISE LIBRARY',ar:'مكتبة التمارين'}, vLearnTitle:{en:'Know what you train — and why',ar:'اعرف بتلعب إيه — وليه'},
+ vLearnSub:{en:'Every movement: the muscles it builds, how to do it right, and the mistake to avoid.',ar:'كل تمرينة: العضلة اللي بتبنيها، إزاي تعملها صح، والغلطة اللي تتجنّبها.'},
+ formCues:{en:'How to do it',ar:'إزاي تعملها صح'}, avoid:{en:'Avoid',ar:'اتجنّب'}, learnThis:{en:'Learn this exercise',ar:'اتعلّم التمرينة دي'},
+ swapMeal:{en:'Swap meal option',ar:'بدّل الوجبة'}, watchVideo:{en:'Watch video (opens YouTube)',ar:'شوف فيديو (يفتح يوتيوب)'},
+ shopTitle:{en:'Weekly shopping & meal-prep',ar:'تسوّق الأسبوع + تجهيز الأكل'}, shopSub:{en:'Buy this for the full week (based on your default meals), then batch-cook it in one go.',ar:'اشتري ده للأسبوع كله (على أساس وجباتك الأساسية)، وجهّزه مرة واحدة.'},
+ catProtein:{en:'Protein',ar:'بروتين'}, catCarb:{en:'Carbs',ar:'نشويات'}, catExtra:{en:'Extras',ar:'إضافات'},
+ prepTitle:{en:'Prep the week in 5 steps',ar:'جهّز الأسبوع في 5 خطوات'},
+ pieces:{en:'pcs',ar:'حبة'}, tbsp:{en:'tbsp',ar:'ملعقة'}, unit_kg:{en:'kg',ar:'كجم'}, unit_ml:{en:'ml',ar:'مل'}, shopOil:{en:'Oil',ar:'زيت'},
+ rCal:{en:'Your daily calories',ar:'سعراتك اليومية'}, rKcal:{en:'kcal',ar:'سعرة'}, rWeek:{en:'kg / week',ar:'كجم / أسبوع'},
+ rHead:{en:'YOUR LIVING PLAN',ar:'خطتك الحيّة'}, rHeadSub:{en:'Calibrated to your body — not a guess',ar:'معايَرة على جسمك — مش تخمين'}, cardTag:{en:'TRAIN · RISE · BECOME',ar:'اتمرّن · انهض · اتغيّر'},
+ mProtein:{en:'Protein',ar:'بروتين'}, mCarbs:{en:'Carbs',ar:'كارب'}, mFat:{en:'Fat',ar:'دهون'},
+ rPriority:{en:"Your body's priority",ar:'التركيز حسب جسمك'}, balanced:{en:'Balanced',ar:'متوازن'},
+ rDay:{en:'Your day',ar:'يومك'}, meals_n:{en:'meals',ar:'وجبات'}, rawEx:{en:'(raw weights · example)',ar:'(أوزان نيّة · مثال)'},
+ rSplit:{en:'Training split',ar:'سبليت التمرين'}, daysWeek:{en:'days/week',ar:'أيام/أسبوع'}, day:{en:'Day',ar:'يوم'},
+ todaySess:{en:"Today's session",ar:'جلسة النهاردة'}, logEvery:{en:'Log every set — beat last time',ar:'سجّل كل مجموعة — اكسر آخر مرة'},
+ last:{en:'Last:',ar:'آخر مرة:'}, logBtn:{en:'Log ✓',ar:'سجّل ✓'}, phKg:{en:'kg',ar:'كجم'}, phReps:{en:'reps',ar:'عدات'},
+ enterWR:{en:'Enter weight & reps',ar:'اكتب وزن وعدات'}, logged:{en:'Logged ✓',ar:'اتسجّل ✓'}, newBest:{en:'▲ New best — great work!',ar:'▲ أحسن من قبل — شغل جامد!'}, sameLast:{en:'Same as last — beat it next time',ar:'نفس آخر مرة — اكسرها المرة الجاية'},
+ streakLbl:{en:'day streak',ar:'يوم متواصل'}, streakStart:{en:'Start your streak today',ar:'ابدأ سلسلتك النهاردة'}, mission:{en:"Today's mission",ar:'مهام النهاردة'}, mToday:{en:'TODAY',ar:'النهاردة'}, mDone:{en:'DONE 🎉',ar:'تمام 🎉'},
+ t_meals:{en:'Ate all meals · hit protein',ar:'كلت الوجبات · البروتين كامل'}, t_train:{en:'Trained today',ar:'اتمرّنت النهاردة'}, t_water:{en:'3L+ water',ar:'3 لتر+ مية'}, t_log:{en:'Logged my sets',ar:'سجّلت أوزاني'}, t_sleep:{en:'7–9h sleep',ar:'نوم 7–9 ساعات'},
+ fastNote:{en:'eat the <b>same totals</b> inside your <b>Iftar → Suhoor</b> window (3 bigger meals). Train after Iftar · 3L+ water between Iftar & Suhoor · creatine any time in the window.',ar:'كُل <b>نفس الكميات</b> في نافذة <b>الفطار → السحور</b> (3 وجبات كبيرة). اتمرّن بعد الفطار · 3 لتر+ مية بين الفطار والسحور · الكرياتين أي وقت في النافذة.'},
+ bkTitle:{en:'☁️ Your data — backup & transfer',ar:'☁️ بياناتك — نسخة احتياطية ونقل'}, bkNote:{en:'Your weights, streak and profile live on this device only. Back them up — or move them to another phone:',ar:'أوزانك والستريك والبروفايل على الموبايل ده بس. اعمل نسخة أو انقلها لموبايل تاني:'},
+ bkDl:{en:'⬇️ Download backup',ar:'⬇️ نزّل نسخة'}, bkCopyBtn:{en:'📋 Copy my data',ar:'📋 انسخ بياناتي'}, bkOpen:{en:'📂 Open backup file',ar:'📂 افتح ملف نسخة'}, bkRestore:{en:'✅ Restore',ar:'✅ استيراد'},
+ bkDone:{en:'Backup downloaded ✓',ar:'اتنزّلت النسخة ✓'}, bkDlErr:{en:'Could not download — use Copy',ar:'مانفعش التنزيل — استخدم النسخ'}, bkCopied:{en:'Copied ✓ paste it on your other device',ar:'اتنسخ ✓ الصقه على جهازك التاني'}, bkCopyManual:{en:'Select the code and copy it manually',ar:'حدّد الكود وانسخه يدوي'}, bkFileLoaded:{en:'File loaded — tap Restore',ar:'اتحمّل الملف — اضغط استيراد'}, bkFileErr:{en:'Could not read file',ar:'مقدرتش أقرا الملف'}, bkNoCode:{en:'No valid code in the box',ar:'مفيش كود صالح في الخانة'}, bkBadCode:{en:'Not a valid backup code',ar:'الكود ده مش نسخة صالحة'}, bkArm:{en:'⚠️ Replaces your data — tap to confirm',ar:'⚠️ هيمسح بياناتك — اضغط للتأكيد'}, bkRestored:{en:'Restored ✓ reloading…',ar:'اتسترجعت ✓ بيعيد التحميل…'}, bkRestoreErr:{en:'Restore failed',ar:'فشل الاستيراد'},
+ bkPh:{en:'Your data code appears here after Copy. Or paste a code from another device and tap Restore.',ar:'كود بياناتك بيظهر هنا بعد النسخ. أو الصق كود من موبايل تاني واضغط استيراد.'},
+ disc:{en:'ℹ️ General educational content — not a substitute for a doctor or dietitian. These numbers are a starting point, recalibrated weekly from your results.',ar:'ℹ️ محتوى تعليمي عام — مش بديل عن دكتور أو أخصائي تغذية. الأرقام بداية بتتعاير أسبوعيًا من نتايجك.'},
+ rest:{en:'REST',ar:'راحة'}, done:{en:'Done',ar:'خلص'},
+ c_bulk:{en:"You're primed to build — let's put on clean muscle",ar:'جاهز تكبّر — يلا نبني عضل نضيف'}, c_cut:{en:'Cutting phase — we hold your strength and strip the fat',ar:'وقت التنشيف — نحافظ على العضل ونشيل الدهون'}, c_maint:{en:'We hold the line and win it on the logbook',ar:'نثبّت ونكسب على الورق'},
+ c_prio:{en:'Prioritize',ar:'ركّز على'}, c_maintain:{en:'maintain',ar:'وثبّت'}, c_solid:{en:'Your balance is solid',ar:'توازنك كويس'}, c_work:{en:"Let's work",ar:'يلا نشتغل'},
+};
+function L(k){const o=T[k];return o?(o[LANG]||o.en):k;}
+/* ===== inline-SVG icon set (retires emoji-as-UI; monochrome currentColor) ===== */
+const _sv=(p,f)=>`<svg class="ic" viewBox="0 0 24 24" fill="${f||'none'}" stroke="${f?'none':'currentColor'}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const IC={
+ target:_sv('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/>'),
+ plate:_sv('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.2"/>'),
+ dumbbell:_sv('<path d="M6.5 7v10M17.5 7v10M4 9.5v5M20 9.5v5M6.5 12h11"/>'),
+ trophy:_sv('<path d="M7 4h10v4a5 5 0 0 1-10 0zM7 6H4v1.6a3 3 0 0 0 3 3M17 6h3v1.6a3 3 0 0 0-3 3M9.5 15.5h5M12 12.8v2.7M8.5 20h7"/>'),
+ swap:_sv('<path d="M4 8.6h13m0 0-3.2-3.1M20 15.4H7m0 0 3.2 3.1"/>'),
+ play:_sv('<path d="M8 5.4v13.2l11-6.6z"/>','currentColor'),
+ download:_sv('<path d="M12 3v13m0 0 4.4-4.4M12 16 7.6 11.6M4.5 21h15"/>'),
+ copy:_sv('<rect x="9" y="9" width="11" height="11" rx="2.2"/><path d="M5 15.4V6a2 2 0 0 1 2-2h8.4"/>'),
+ folder:_sv('<path d="M3 7.5A2 2 0 0 1 5 5.5h3.5l2 2.2H19a2 2 0 0 1 2 2v7.3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>'),
+ check:_sv('<path d="M5 12.5 9.5 17 19 6.5"/>'),
+ chevron:_sv('<path d="m6 9.5 6 6 6-6"/>'),
+ flame:_sv('<path d="M12.5 3c.8 3-2.2 4.2-2.2 7.2a2.2 2.2 0 0 0 4.4 0c1.8 1.8 2.8 3 2.8 5.6a5.5 5.5 0 0 1-11 0C6.5 11 10 9.6 12.5 3z"/>','currentColor'),
+ water:_sv('<path d="M12 3.5c4 5 6 8 6 10.8a6 6 0 0 1-12 0C6 11.5 8 8.5 12 3.5z"/>'),
+ pen:_sv('<path d="m4 20 1-4L16 5l3 3L8 19zM14 7l3 3"/>'),
+ sleep:_sv('<path d="M20.5 14.5A8 8 0 0 1 9.5 3.5a6.5 6.5 0 1 0 11 11z"/>'),
+ cart:_sv('<circle cx="9.5" cy="20" r="1.3" fill="currentColor" stroke="none"/><circle cx="17" cy="20" r="1.3" fill="currentColor" stroke="none"/><path d="M3 4h2.2l2 11a1.5 1.5 0 0 0 1.5 1.2h7.6a1.5 1.5 0 0 0 1.5-1.2L21 7.5H6"/>'),
+ info:_sv('<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.6h.01"/>'),
+};
+const LBL={arms:{en:'Arms',ar:'الدراع'},trunk:{en:'Trunk',ar:'الجذع'},legs:{en:'Legs',ar:'الرجل'}};
+const segName=k=>LBL[k]?(LBL[k][LANG]||LBL[k].en):k;
+const GOAL_SHORT={leanBulk:'لين بالك',aggressiveBulk:'بالك سريع',recomp:'ريكومب',maintain:'تثبيت',cut:'تنشيف',aggressiveCut:'تنشيف سريع'};
+const goalName=k=>LANG==='ar'&&GOAL_SHORT[k]?GOAL_SHORT[k]:(GOALS[k]?GOALS[k].en:k);
+const MEALNAME={breakfast:{en:'Breakfast',ar:'الفطار'},lunch:{en:'Lunch',ar:'الغداء'},pre:{en:'Pre-workout',ar:'قبل التمرين'},post:{en:'Post-workout',ar:'بعد التمرين'},dinner:{en:'Dinner',ar:'العشاء'},iftar:{en:'🌇 Iftar',ar:'🌇 الفطار'},aftertrain:{en:'🏋️ After training',ar:'🏋️ بعد التمرين'},suhoor:{en:'🌙 Suhoor',ar:'🌙 السحور'}};
+const mealName=k=>MEALNAME[k]?(MEALNAME[k][LANG]||MEALNAME[k].en):k;
+const FOOD={chicken:{en:'chicken',ar:'فراخ'},rice:{en:'rice',ar:'رز'},oats:{en:'oats',ar:'شوفان'},eggs:{en:'eggs',ar:'بيض'},yogurt:{en:'Greek yogurt',ar:'زبادي يوناني'},cottage:{en:'cottage cheese',ar:'جبنة قريش'},tuna:{en:'tuna',ar:'تونة'},beef:{en:'lean beef',ar:'لحمة'},potato:{en:'potato',ar:'بطاطس'},bread:{en:'baladi bread',ar:'عيش بلدي'},banana:{en:'banana',ar:'موزة'},oil:{en:'tbsp oil',ar:'ملعقة زيت'}};
+const FW=k=>FOOD[k]?(FOOD[k][LANG]||FOOD[k].en):k;
+const GU=()=>LANG==='ar'?'جم':'g';
+const SPLIT_AR={'Full Body':'فُل-بودي','Upper':'أعلى','Lower':'أسفل','Push':'دفع','Pull':'سحب','Legs':'رجل','Chest':'صدر','Back':'ظهر','Shoulders':'كتف','Arms':'ذراع','Chest & Back':'صدر + ظهر','Shoulders & Arms':'كتف + ذراع'};
+const splitName=k=>LANG==='ar'&&SPLIT_AR[k]?SPLIT_AR[k]:k;
+const EXNAME={'Squat / Leg Press':'سكوات / ضغط أرجل','Bench / Chest Press':'بنش / ضغط صدر','Row':'تجديف','Shoulder Press':'ضغط كتف','Lat Pulldown':'سحب أمامي','Calf Raise':'رفع سمانة','Incline Press':'ضغط مائل','Chest-Supported Row':'تجديف بصدرية','Lateral Raise':'رفرفة جانبي','Triceps Ext':'تمديد تراي','Biceps Curl':'مرجحة باي','Squat':'سكوات','RDL':'رفعة رومانية','Leg Press':'ضغط أرجل','Leg Curl':'ثني رجل','Hanging Leg Raise':'رفع رجل معلّق','Incline DB Press':'ضغط دمبل مائل','Machine Chest Press':'ضغط صدر جهاز','Overhead Triceps Ext':'تمديد تراي من فوق','Cable Fly':'تفتيح كابل','Wide Pulldown / Pull-up':'سحب واسع / عقلة','Reverse Pec Deck':'بيك ديك عكسي','Incline DB Curl':'مرجحة دمبل مائل','Hammer Curl':'مرجحة مطرقة','Squat / Hack':'سكوات / هاك','Seated Leg Curl':'ثني رجل جالس','Standing Calf':'سمانة واقف','Incline Barbell Press':'بنش بار مائل','Flat DB Press':'بنش دمبل مستوي','Weighted Dip':'متوازي بوزن','Weighted Pull-up':'عقلة بوزن','Barbell Row':'تجديف بار','Face Pull':'سحب للوش','Overhead Press':'ضغط كتف واقف','Cable Lateral Raise':'رفرفة كابل','Shrug':'هز كتف (ترابيس)','Barbell Curl':'مرجحة بار','Close-Grip Bench':'بنش قبضة ضيقة','Rope Pushdown':'دفع تراي حبل'};
+const exName=n=>LANG==='ar'&&EXNAME[n]?EXNAME[n]:n;
+const EXHINT={'upper chest':'صدر علوي','delt width':'عرض الكتف','lat width':'عرض الظهر','rear delt':'كتف خلفي','hamstrings':'خلفي الرجل','lower chest':'صدر سفلي','back thickness':'سُمك الظهر','triceps':'تراي','traps':'ترابيس'};
+const exHint=h=>LANG==='ar'&&EXHINT[h]?EXHINT[h]:h;
+const vid=n=>'https://www.youtube.com/results?search_query='+encodeURIComponent(n+(LANG==='ar'?' تمرين الطريقة الصح':' exercise form'));
+
+const QUOTES={
+ en:[['Discipline is the bridge between goals and greatness.','DISCIPLINE'],['Strength is built in silence — success speaks for itself.','BUILT IN SILENCE'],['Consistency beats intensity. Every single time.','CONSISTENCY WINS'],['Your body is listening. Show up — and it changes.','TRUST THE PROCESS'],["You're one decision away from a different body.",'ONE DECISION'],["Don't be the strongest today. Be stronger than yesterday.",'BETTER THAN YESTERDAY']],
+ ar:[['الانضباط هو الجسر بين الأهداف والعظمة.','الانضباط'],['القوة تُبنى في صمت… والنجاح يتكلّم عن نفسه.','في صمت'],['الاستمرارية تغلب الشِّدّة. كل مرة.','الاستمرارية'],['جسمك بيسمعك. اثبت… وهو يتغيّر.','ثق في العملية'],['النسخة اللي نفسك فيها على بُعد قرار واحد.','قرار واحد'],['متبقاش الأقوى النهاردة — ابقى أقوى من إمبارح.','أحسن من إمبارح']],
+};
+/* warm "big-brother coach" notes — caring, not just hype; changes by the day so it feels alive */
+const COACH_NOTES=[
+ {en:"Rough day? Come anyway — half a session still counts.",ar:'يومك تقيل؟ تعالى برضه — نص حصة أحسن من ولا حصة.'},
+ {en:"I'm not chasing perfect. I'm chasing you — one honest week at a time.",ar:'مش بدوّر على الكمال — بدوّر عليك إنت، أسبوع صادق ورا التاني.'},
+ {en:"Eat, sleep, show up. The rest is just patience.",ar:'كُل، نام، واحضر. الباقي صبر بس.'},
+ {en:"Progress is quiet. Trust the logbook, not the mirror on a bad day.",ar:'التقدّم هادي. ثق في الورق، مش في المراية في يوم وحش.'},
+ {en:"You don't have to feel motivated today — just show up consistent.",ar:'مش لازم تكون متحمّس النهاردة — بس التزم واحضر.'},
+ {en:"Small and steady beats big and burned-out. I've got you.",ar:'صغيّر وثابت أحسن من كبير ومحروق. أنا معاك.'},
+ {en:"Drink your water, hit your protein, and be kind to yourself today.",ar:'اشرب ميّتك، كمّل بروتينك، وكن كويس مع نفسك النهاردة.'},
+];
+function coachNote(){ const d=new Date(), i=(d.getFullYear()*372+d.getMonth()*31+d.getDate())%COACH_NOTES.length, n=COACH_NOTES[i]; return n[LANG]||n.en; }
+let qi=0; const qEl=$('quote');
+function renderQuote(){const q=QUOTES[LANG]||QUOTES.en;const it=q[qi%q.length];qEl.innerHTML=`“${it[0]}”<small>${it[1]}</small>`;}
+if(!REDUCE) setInterval(()=>{ qEl.style.opacity=0; setTimeout(()=>{ qi++; renderQuote(); qEl.style.opacity=1; },500); }, 4200);
+
+let lastOut=null;
+function applyStatic(){
+  document.documentElement.lang=LANG; document.documentElement.dir=LANG==='ar'?'rtl':'ltr';
+  const q=s=>document.querySelector(s);
+  q('.kick').textContent=L('kick'); q('.hero h1').innerHTML=L('h1'); q('.hero .tag').innerHTML=L('tag');
+  $('startBtn').textContent=L('cta'); q('.scrollhint').textContent=L('scroll');
+  q('#inbody .eyebrow').textContent=L('eyebrow'); q('#inbody h2').textContent=L('h2'); q('#inbody .sub').textContent=L('sub');
+  const SL=(id,key,opt)=>{const el=$(id),f=el&&el.closest('.field'); if(f){const lb=f.querySelector('label'); if(lb){lb.innerHTML=L(key)+(opt?` <span class="opt">${L('optional')}</span>`:''); if(el.id)lb.htmlFor=el.id;}}};
+  SL('f-weight','lWeight');SL('f-bf','lBf',1);SL('f-height','lHeight');SL('f-age','lAge');SL('f-sex','lSex');SL('f-days','lDays');SL('f-level','lLevel');SL('f-split','lSplit',1);SL('f-goal','lGoal');SL('f-fasting','lFasting',1);SL('f-arms','lSeg');
+  const O=(id,val,key)=>{const s=$(id),o=s&&s.querySelector('option[value="'+val+'"]'); if(o)o.textContent=L(key);};
+  O('f-split','auto','sp_auto');O('f-split','fullbody','sp_fullbody');O('f-split','upperlower','sp_upperlower');O('f-split','ppl','sp_ppl');O('f-split','bro','sp_bro');O('f-split','arnold','sp_arnold');
+  O('f-sex','m','male');O('f-sex','f','female');
+  O('f-level','beginner','beginner');O('f-level','intermediate','intermediate');O('f-level','advanced','advanced');
+  O('f-goal','leanBulk','g_leanBulk');O('f-goal','aggressiveBulk','g_aggressiveBulk');O('f-goal','recomp','g_recomp');O('f-goal','maintain','g_maintain');O('f-goal','cut','g_cut');O('f-goal','aggressiveCut','g_aggressiveCut');
+  O('f-fasting','none','fast_none');O('f-fasting','ramadan','fast_ramadan');O('f-fasting','sunnah','fast_sunnah');O('f-fasting','if','fast_if');
+  $('f-arms').placeholder=LANG==='ar'?'دراع 114':'Arms 114'; $('f-trunk').placeholder=LANG==='ar'?'جذع 109':'Trunk 109'; $('f-legs').placeholder=LANG==='ar'?'رجل 105':'Legs 105';
+  $('f-arms').setAttribute('aria-label',segName('arms')+' %'); $('f-trunk').setAttribute('aria-label',segName('trunk')+' %'); $('f-legs').setAttribute('aria-label',segName('legs')+' %');
+  $('genBtn').textContent=L('gen'); q('.hintline').textContent=L('hint');
+  q('.bk summary').textContent=L('bkTitle'); q('.bknote').textContent=L('bkNote');
+  $('bkDownload').textContent=L('bkDl'); $('bkCopy').textContent=L('bkCopyBtn'); q('label[for="bkFile"]').textContent=L('bkOpen');
+  $('bkApply').textContent=$('bkApply').dataset.armed==='1'?L('bkArm'):L('bkRestore');
+  $('bkText').placeholder=L('bkPh'); $('bkText').setAttribute('aria-label',L('bkPh')); q('.disc').textContent=L('disc');
+  q('#rest .rl').textContent=L('rest'); $('rtSkip').textContent=L('done');
+  document.querySelectorAll('.langbtn button').forEach(b=>b.setAttribute('aria-label',b.dataset.l==='ar'?'العربية':'English'));
+  document.querySelectorAll('.viewnav button').forEach(b=>b.setAttribute('aria-label',L(b.dataset.v==='learn'?'navLearn':'navPlan')));
+  renderQuote();
+  document.querySelectorAll('.langbtn button').forEach(b=>b.classList.toggle('on',b.dataset.l===LANG));
+  document.querySelectorAll('.viewnav button').forEach(b=>b.textContent=L(b.dataset.v==='learn'?'navLearn':'navPlan'));
+}
+function applyLang(l){ LANG=l; try{localStorage.setItem('vg_lang',l);}catch(e){} applyStatic(); if(lastOut)showResult(lastOut,{animate:false}); if($('learn')&&!$('learn').hidden)renderLearn(); }
+document.querySelectorAll('.langbtn button').forEach(b=>b.addEventListener('click',()=>{vibrate(10);applyLang(b.dataset.l);}));
+/* view router: Plan ⇄ Learn (single-file, no reload) */
+function showView(v){ const learn=v==='learn', pl=$('plan'), hero=document.querySelector('.hero'), lw=$('learn');
+  if(pl)pl.style.display=learn?'none':''; if(hero)hero.style.display=learn?'none':'';
+  if(lw){ if(learn)renderLearn(); lw.hidden=!learn; }
+  document.querySelectorAll('.viewnav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('.viewnav button').forEach(b=>b.addEventListener('click',()=>{vibrate(10);showView(b.dataset.v);}));
+/* deep-link: tap an exercise in Today's session → open its Learn card */
+function openLearn(name){ showView('learn'); const card=document.querySelector(`#learn [data-exn="${name.replace(/"/g,'')}"]`);
+  if(card){ card.scrollIntoView({behavior:REDUCE?'auto':'smooth',block:'center'}); card.classList.remove('flash'); void card.offsetWidth; card.classList.add('flash'); setTimeout(()=>card.classList.remove('flash'),1500); } }
+document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('.exn'); if(!b)return; e.preventDefault(); vibrate(10); openLearn(b.dataset.exn); });
+
+/* ===== InBody engine (deterministic, pure) ===== */
+const ACT = {1:1.30,2:1.45,3:1.45,4:1.55,5:1.55,6:1.60,7:1.65};
+const GOALS = {
+  aggressiveBulk:{f:1.18,rate:0.005,en:'Aggressive bulk'}, leanBulk:{f:1.10,rate:0.003,en:'Lean bulk'},
+  recomp:{f:1.00,rate:0,en:'Recomp'}, maintain:{f:1.00,rate:0,en:'Maintain'},
+  cut:{f:0.80,rate:-0.006,en:'Cut'}, aggressiveCut:{f:0.75,rate:-0.009,en:'Aggressive cut'},
+};
+const r5=n=>Math.round(n/5)*5, r10=n=>Math.round(n/10)*10, clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const validBF=bf=>(bf!=null&&bf>=4&&bf<=60);
+function bmr(p){ if(validBF(p.bodyFat)){const ffm=p.weight*(1-p.bodyFat/100);return 370+21.6*ffm;} return 10*p.weight+6.25*p.height-5*p.age+(p.sex==='f'?-161:5); }
+function segments(seg){ if(!seg)return{weak:[],strong:[]}; const e=Object.entries(seg),avg=e.reduce((a,[,v])=>a+v,0)/e.length; return {weak:e.filter(([,v])=>v<avg-3).map(([k])=>k),strong:e.filter(([,v])=>v>avg+4).map(([k])=>k)}; }
+function generatePlan(p){
+  const B=bmr(p), tdee=B*ACT[clamp(p.days||4,1,7)], goal=GOALS[p.goal]||GOALS.leanBulk;
+  let cal=r10(tdee*goal.f);
+  const useBF=validBF(p.bodyFat);
+  const ffm=useBF?p.weight*(1-p.bodyFat/100):p.weight;
+  const floor=Math.max(B*1.1,p.sex==='f'?1200:1500); cal=Math.max(cal,r10(floor));
+  const protein=r5(clamp(useBF?2.4*ffm:2.0*p.weight,100,240));
+  const fat=r5(Math.max(0.7*p.weight,cal*0.20/9));
+  const carbs=r5(Math.max(0,(cal-protein*4-fat*9)/4));
+  const s=segments(p.segmental);
+  return {goal:goal.en,goalKey:p.goal,bmr:Math.round(B),tdee:Math.round(tdee),calories:cal,
+    protein,carbs,fat,proteinPerKg:+(protein/p.weight).toFixed(1),rate:+(goal.rate*p.weight).toFixed(2),weak:s.weak,strong:s.strong,days:p.days,level:p.level,fasting:p.fasting,splitStyle:p.split||'auto'};
+}
+const EN={arms:'Arms',trunk:'Trunk',legs:'Legs'};
+
+/* ===== day builder: meals + training split ===== */
+const MEAL_SPLIT=[
+ {key:'breakfast',name:'Breakfast', p:.20,c:.20,f:.25},
+ {key:'lunch',    name:'Lunch',     p:.25,c:.25,f:.30},
+ {key:'pre',      name:'Pre-workout',p:.15,c:.25,f:.05},
+ {key:'post',     name:'Post-workout',p:.20,c:.20,f:.05},
+ {key:'dinner',   name:'Dinner',    p:.20,c:.10,f:.35},
+];
+const _g5=x=>Math.round(x/5)*5, _g10=x=>Math.round(x/10)*10;
+/* structured amounts (single source of truth for meal strings AND the shopping list) */
+function _pAmt(P,s){ if(s==='eggs')return{id:'eggs',qty:Math.max(1,Math.round(P/6.3)),unit:'ct'}; if(s==='yogurt')return{id:'yogurt',qty:_g10(P/0.09),unit:'g'}; if(s==='cottage')return{id:'cottage',qty:_g10(P/0.13),unit:'g'}; if(s==='tuna')return{id:'tuna',qty:_g5(P/0.26),unit:'g'}; if(s==='beef')return{id:'beef',qty:_g5(P/0.21),unit:'g'}; return{id:'chicken',qty:_g5(P/0.225),unit:'g'}; }
+function _cAmt(C,s){ if(s==='oats')return{id:'oats',qty:_g5(C/0.66),unit:'g'}; if(s==='potato')return{id:'potato',qty:_g10(C/0.20),unit:'g'}; if(s==='bread')return{id:'bread',qty:_g10(C/0.55),unit:'g'}; if(s==='banana')return{id:'banana',qty:Math.max(1,Math.round(C/27)),unit:'ct'}; return{id:'rice',qty:_g5(C/0.79),unit:'g'}; }
+function _amtStr(a){ return a.unit==='ct'?`${a.qty} ${FW(a.id)}`:`${a.qty}${GU()} ${FW(a.id)}`; }
+function _pPart(P,s){ return _amtStr(_pAmt(P,s)); }
+function _cPart(C,s){ return _amtStr(_cAmt(C,s)); }
+function _fPart(F){ return F>=8?` · ${(F/14).toFixed(1)} ${FW('oil')}`:''; }
+const MEAL_VARIANTS={
+ breakfast:[['eggs','oats'],['cottage','bread'],['yogurt','banana']],
+ lunch:[['chicken','rice'],['beef','potato'],['tuna','rice']],
+ pre:[['chicken','rice'],['tuna','potato'],['eggs','bread']],
+ post:[['yogurt','banana'],['chicken','rice'],['cottage','oats']],
+ dinner:[['chicken','potato'],['beef','rice'],['eggs','bread']],
+};
+function buildMeals(o){
+  return MEAL_SPLIT.map(m=>{
+    const P=Math.round(o.protein*m.p), C=Math.round(o.carbs*m.c), F=Math.round(o.fat*m.f);
+    const kcal=Math.round(P*4+C*4+F*9);
+    const variants=(MEAL_VARIANTS[m.key]||[['chicken','rice']]).map(([ps,cs])=>_pPart(P,ps)+' · '+_cPart(C,cs)+_fPart(F));
+    return {name:mealName(m.key),kcal,variants,P,C,F};
+  });
+}
+function wireMeals(root,meals){
+  root.querySelectorAll('.mrow').forEach(row=>{
+    const m=meals[+row.dataset.mi]; if(!m||m.variants.length<2)return;
+    let cur=0; const btn=row.querySelector('.mswap'), foods=row.querySelector('.mfoods'), sc=row.querySelector('.sc');
+    btn.addEventListener('click',()=>{ cur=(cur+1)%m.variants.length; foods.textContent=m.variants[cur]; sc.textContent=(cur+1)+'/'+m.variants.length; vibrate(10); });
+  });
+}
+/* fasting mode: same daily totals, consolidated into the eating window */
+const FAST_SPLIT=[
+ {key:'iftar', name:'🌇 Iftar (break the fast)', p:.40,c:.40,f:.40},
+ {key:'aftertrain', name:'After training', p:.30,c:.35,f:.10},
+ {key:'suhoor',name:'🌙 Suhoor (pre-dawn)',      p:.30,c:.25,f:.50},
+];
+const FAST_VARIANTS={
+ iftar:[['chicken','rice'],['beef','potato'],['tuna','bread']],
+ aftertrain:[['yogurt','banana'],['chicken','rice'],['cottage','oats']],
+ suhoor:[['eggs','oats'],['cottage','bread'],['chicken','rice']],
+};
+function buildFastingMeals(o){
+  return FAST_SPLIT.map(m=>{
+    const P=Math.round(o.protein*m.p),C=Math.round(o.carbs*m.c),F=Math.round(o.fat*m.f);
+    const kcal=Math.round(P*4+C*4+F*9);
+    const variants=(FAST_VARIANTS[m.key]||[['chicken','rice']]).map(([ps,cs])=>_pPart(P,ps)+' · '+_cPart(C,cs)+_fPart(F));
+    return {name:mealName(m.key),kcal,variants,P,C,F};
+  });
+}
+function fastLabel(f){ return f&&f!=='none'?L('fast_'+f):''; }
+/* ===== weekly shopping list + meal-prep guide (from the default day × 7) ===== */
+const FOOD_CAT={chicken:'protein',beef:'protein',tuna:'protein',eggs:'protein',yogurt:'protein',cottage:'protein',rice:'carb',oats:'carb',potato:'carb',bread:'carb',banana:'carb',oil:'extra'};
+function weeklyShopping(o){
+  const fasting=o.fasting&&o.fasting!=='none', SPLIT=fasting?FAST_SPLIT:MEAL_SPLIT, VAR=fasting?FAST_VARIANTS:MEAL_VARIANTS, agg={};
+  const add=(id,qty,unit)=>{ if(!agg[id])agg[id]={qty:0,unit}; agg[id].qty+=qty; };
+  SPLIT.forEach(m=>{ const P=Math.round(o.protein*m.p),C=Math.round(o.carbs*m.c),F=Math.round(o.fat*m.f);
+    const v=(VAR[m.key]||[['chicken','rice']])[0], pa=_pAmt(P,v[0]), ca=_cAmt(C,v[1]);
+    add(pa.id,pa.qty,pa.unit); add(ca.id,ca.qty,ca.unit); if(F>=8) add('oil',+(F/14).toFixed(1),'tbsp'); });
+  Object.keys(agg).forEach(id=>{ agg[id].qty*=7; }); return agg;
+}
+function fmtQty(q,unit){ if(unit==='ct')return `${Math.round(q)} ${L('pieces')}`; if(unit==='tbsp')return `~${Math.round(q*15/50)*50} ${L('unit_ml')}`;
+  return q>=1000?`${(q/1000).toFixed(1)} ${L('unit_kg')}`:`${Math.round(q/10)*10} ${GU()}`; }
+const PREP=[
+ {en:'Pick 2 cook days (e.g. Sat & Wed) and buy everything above in one trip.',ar:'اختار يومين للطبخ (مثلًا السبت والأربع) واشتري كل اللي فوق مرة واحدة.'},
+ {en:'Cook all protein together — bake/grill the chicken & beef on trays, boil the eggs.',ar:'اطبخ البروتين كله سوا — فرّن/اشوي الفراخ واللحمة في صواني، واسلق البيض.'},
+ {en:'Batch the carbs — one big pot of rice, bake the potatoes, keep oats dry.',ar:'جهّز الكارب — حلة رز كبيرة، فرّن البطاطس، والشوفان سيبه ناشف.'},
+ {en:'Portion into boxes by meal. Fridge 3–4 days, freeze the rest.',ar:'قسّم في علب حسب الوجبة. التلاجة 3–4 أيام، والباقي في الفريزر.'},
+ {en:'Add fresh veg & sauces at eating time so it stays tasty all week.',ar:'ضيف الخضار الطازة والصوصات وقت الأكل عشان يفضل طعمه حلو طول الأسبوع.'},
+];
+function shoppingHtml(o){
+  const agg=weeklyShopping(o), cats={protein:[],carb:[],extra:[]};
+  Object.keys(agg).forEach(id=>{ const c=FOOD_CAT[id]||'extra'; cats[c].push(`<li><span>${id==='oil'?L('shopOil'):FW(id)}</span><b>${fmtQty(agg[id].qty,agg[id].unit)}</b></li>`); });
+  const catHtml=[['protein',L('catProtein')],['carb',L('catCarb')],['extra',L('catExtra')]].filter(([k])=>cats[k].length)
+    .map(([k,lab])=>`<div class="shopcat"><div class="exlbl">${lab}</div><ul class="shoplist">${cats[k].join('')}</ul></div>`).join('');
+  const prep=PREP.map(p=>`<li>${p[LANG]||p.en}</li>`).join('');
+  return `<details class="focus shop rv" style="animation-delay:.63s"><summary>${IC.cart}<span>${L('shopTitle')}</span></summary>`
+    +`<div class="shopbody"><p class="shopsub">${L('shopSub')}</p>${catHtml}<div class="prep"><div class="exlbl">${L('prepTitle')}</div><ol class="preplist">${prep}</ol></div></div></details>`;
+}
+/* split styles the user can pick; each builds a D-day week (D clamped 2–6) */
+const SPLIT_STYLES={
+ fullbody:D=>Array(D).fill('Full Body'),
+ upperlower:D=>Array.from({length:D},(_,i)=>i%2?'Lower':'Upper'),
+ ppl:D=>Array.from({length:D},(_,i)=>['Push','Pull','Legs'][i%3]),
+ bro:D=>['Chest','Back','Shoulders','Legs','Arms','Chest'].slice(0,D),
+ arnold:D=>Array.from({length:D},(_,i)=>['Chest & Back','Shoulders & Arms','Legs'][i%3]),
+};
+function autoStyleName(days){ const D=clamp(days||4,2,6); return D<=3?'fullbody':D===4?'upperlower':D===5?'hybrid5':'ppl'; }
+function buildSplit(days,level,style){
+  const D=clamp(days||4,2,6);
+  if(style&&style!=='auto'&&SPLIT_STYLES[style]) return SPLIT_STYLES[style](D);
+  if(D<=3) return Array(D).fill('Full Body');
+  if(D===4) return ['Upper','Lower','Upper','Lower'];
+  if(D===5) return ['Push','Pull','Legs','Upper','Lower'];
+  return ['Push','Pull','Legs','Push','Pull','Legs'];
+}
+/* honest guidance: which split fits & why (frequency-first for naturals) */
+const SPLIT_GUIDE={
+ fullbody:{n:{en:'Full Body',ar:'فُل-بودي'},why:{en:'Best for 2–3 days/week or beginners — every muscle each session (high frequency). Fastest way to learn form and build a base.',ar:'أحسن لـ2–3 أيام/أسبوع أو المبتدئين — كل عضلة كل حصة (تكرار عالي). أسرع طريقة تتعلّم الفورم وتبني أساس.'}},
+ upperlower:{n:{en:'Upper / Lower',ar:'أعلى / أسفل'},why:{en:'Best for 4 days — balances volume and recovery, each muscle ~2×/week. Simple and very effective for naturals.',ar:'أحسن لـ4 أيام — بيوازن الحجم والاستشفاء، كل عضلة ~2×/أسبوع. بسيط وفعّال جدًا للناتشورال.'}},
+ ppl:{n:{en:'Push / Pull / Legs',ar:'دفع / سحب / رجل'},why:{en:'Best at 6 days (each muscle 2×/week) — high volume with a clear focus each day. Great for intermediate and up.',ar:'أحسن على 6 أيام (كل عضلة 2×/أسبوع) — حجم عالي وتركيز واضح كل يوم. ممتاز للمتوسط وفوق.'}},
+ hybrid5:{n:{en:'PPL + Upper/Lower',ar:'دفع/سحب/رجل + أعلى/أسفل'},why:{en:'5 days — Push/Pull/Legs then an Upper/Lower finish, so each muscle still gets ~2×/week. A balanced middle ground.',ar:'5 أيام — دفع/سحب/رجل وبعدها أعلى/أسفل، فكل عضلة لسه بتتدرّب ~2×/أسبوع. حل وسط متوازن.'}},
+ bro:{n:{en:'Bro split',ar:'برو سبليت'},why:{en:'One muscle/day (5 days) — max volume per session but each muscle only 1×/week. Better for advanced; for naturals, 2×/week usually grows faster.',ar:'عضلة في اليوم (5 أيام) — أقصى حجم للحصة بس كل عضلة 1×/أسبوع. أنسب للمتقدمين؛ للناتشورال، 2×/أسبوع غالبًا بتكبّر أسرع.'}},
+ arnold:{n:{en:'Arnold split',ar:'أرنولد سبليت'},why:{en:'6 days pairing muscles (chest+back…) for high volume AND 2×/week. Demanding recovery — for advanced lifters who eat and sleep for it.',ar:'6 أيام بيجمع عضلات (صدر+ضهر…) لحجم عالي + تكرار 2×/أسبوع. متطلّب في الاستشفاء — للمتقدمين اللي بياكلوا وبيناموا صح.'}},
+};
+function splitGuide(style,days){
+  const key=(!style||style==='auto')?autoStyleName(days):style; const g=SPLIT_GUIDE[key]; if(!g)return null;
+  return {name:g.n[LANG]||g.n.en, why:g.why[LANG]||g.why.en, auto:(!style||style==='auto')};
+}
+const SESSIONS={
+ 'Full Body':[['Squat / Leg Press','','3×6–10'],['Bench / Chest Press','','3×8–12'],['Row','','3×8–12'],['Shoulder Press','','3×8–12'],['Lat Pulldown','','3×8–12'],['Calf Raise','','3×12–15']],
+ 'Upper':[['Incline Press','','3×6–10'],['Chest-Supported Row','','3×8–12'],['Lat Pulldown','','3×8–12'],['Lateral Raise','delt width','4×12–20'],['Triceps Ext','','3×10–15'],['Biceps Curl','','3×10–15']],
+ 'Lower':[['Squat','','3×6–10'],['RDL','hamstrings','3×8–12'],['Leg Press','','3×10–15'],['Leg Curl','','3×10–15'],['Calf Raise','','4×10–15'],['Hanging Leg Raise','','3×12–20']],
+ 'Push':[['Incline DB Press','upper chest','3×6–10'],['Machine Chest Press','','3×8–12'],['Lateral Raise','delt width','4×12–20'],['Overhead Triceps Ext','','3×8–12'],['Cable Fly','','2×12–15']],
+ 'Pull':[['Wide Pulldown / Pull-up','lat width','3×6–10'],['Chest-Supported Row','','3×8–12'],['Reverse Pec Deck','rear delt','4×12–20'],['Incline DB Curl','','3×8–12'],['Hammer Curl','','2×10–15']],
+ 'Legs':[['Squat / Hack','','3×6–10'],['Leg Press','','3×10–15'],['RDL','hamstrings','3×8–12'],['Seated Leg Curl','','3×10–15'],['Standing Calf','','4×8–15'],['Hanging Leg Raise','','3×12–20']],
+ 'Chest':[['Incline Barbell Press','upper chest','4×6–10'],['Flat DB Press','','3×8–12'],['Machine Chest Press','','3×10–12'],['Cable Fly','','3×12–15'],['Weighted Dip','lower chest','3×8–12']],
+ 'Back':[['Weighted Pull-up','lat width','4×6–10'],['Barbell Row','back thickness','4×8–12'],['Chest-Supported Row','','3×10–12'],['Lat Pulldown','','3×10–12'],['Face Pull','rear delt','3×15–20']],
+ 'Shoulders':[['Overhead Press','','4×6–10'],['Lateral Raise','delt width','4×12–20'],['Reverse Pec Deck','rear delt','3×15–20'],['Cable Lateral Raise','','3×12–15'],['Shrug','traps','3×12–15']],
+ 'Arms':[['Barbell Curl','','4×8–12'],['Close-Grip Bench','triceps','4×8–12'],['Incline DB Curl','','3×10–12'],['Overhead Triceps Ext','','3×10–15'],['Hammer Curl','','3×10–15'],['Rope Pushdown','','3×12–15']],
+ 'Chest & Back':[['Incline Barbell Press','upper chest','4×6–10'],['Weighted Pull-up','lat width','4×6–10'],['Flat DB Press','','3×8–12'],['Barbell Row','','3×8–12'],['Cable Fly','','3×12–15'],['Lat Pulldown','','3×12–15']],
+ 'Shoulders & Arms':[['Overhead Press','','4×6–10'],['Lateral Raise','delt width','4×12–20'],['Barbell Curl','','3×8–12'],['Close-Grip Bench','triceps','3×8–12'],['Hammer Curl','','3×10–15'],['Rope Pushdown','','3×12–15']],
+};
+/* warm-up + mobility, 5–10 min, SEPARATE from the working sets */
+const WARMUP={
+ general:[{en:'5 min easy cardio (bike / incline walk)',ar:'٥ دقايق كارديو خفيف (عجلة / مشي مايل)'},{en:'Arm circles + leg swings ×10 each',ar:'دوائر ذراع + مراجيح رجل ×10 لكل جهة'},{en:'Bodyweight squats ×15',ar:'سكوات وزن الجسم ×15'}],
+ push:[{en:'Band pull-aparts ×20',ar:'شدّ باندة للجناب ×20'},{en:'Shoulder dislocates (stick/band) ×10',ar:'فكّ كتف بعصاية/باندة ×10'},{en:'Arm circles ×15 each way',ar:'دوائر ذراع ×15 كل اتجاه'},{en:'2 light warm-up sets of the first press',ar:'٢ مجموعة إحماء خفيفة لأول ضغط'}],
+ pull:[{en:'Band pull-aparts ×20',ar:'شدّ باندة للجناب ×20'},{en:'Dead hang / scapular pulls ×8',ar:'تعليق / سحب لوح الكتف ×8'},{en:'Cat–cow ×10',ar:'قطة–بقرة ×10'},{en:'2 light warm-up sets of the first pull',ar:'٢ مجموعة إحماء خفيفة لأول سحب'}],
+ legs:[{en:'Leg swings front & side ×10',ar:'مراجيح رجل أمام وجانب ×10'},{en:'Bodyweight squats ×15',ar:'سكوات وزن الجسم ×15'},{en:'90/90 hip openers ×8 each side',ar:'فتح ورك 90/90 ×8 لكل جهة'},{en:'Ankle rocks ×10 + glute bridges ×15',ar:'تحريك كاحل ×10 + جسر جلوت ×15'}],
+ upper:[{en:'Band pull-aparts ×20',ar:'شدّ باندة للجناب ×20'},{en:'Shoulder dislocates ×10',ar:'فكّ كتف ×10'},{en:'Cat–cow ×10',ar:'قطة–بقرة ×10'},{en:'2 light warm-up sets of the first lift',ar:'٢ مجموعة إحماء خفيفة لأول تمرين'}],
+ arms:[{en:'Wrist circles ×10 each way',ar:'دوائر رسغ ×10 كل اتجاه'},{en:'Band pull-aparts ×20',ar:'شدّ باندة ×20'},{en:'1 light pump set: curls + pushdowns ×15',ar:'مجموعة بمب خفيفة: باي + تراي ×15'}],
+};
+const WARM_MAP={'Full Body':'general','Upper':'upper','Lower':'legs','Push':'push','Pull':'pull','Legs':'legs','Chest':'push','Back':'pull','Shoulders':'push','Arms':'arms','Chest & Back':'upper','Shoulders & Arms':'push'};
+function warmupList(focus){ return WARMUP[WARM_MAP[focus]||'general']||WARMUP.general; }
+function warmupHtml(focus){ const items=warmupList(focus).map(w=>`<li>${w[LANG]||w.en}</li>`).join(''); return `<div class="warmup">${IC.flame}<div><div class="warmup-h">${L('warmup')}</div><ul>${items}</ul></div></div>`; }
+
+/* ===== Learn / exercise library ===== */
+/* exercise education DB (generated + adversarially verified, EN/AR), keyed by exact exercise name */
+const EXDB={"Squat / Leg Press":{"primary":["quads","glutes"],"secondary":["hamstrings","adductors","lower_back"],"why":{"en":"The foundation lift for lower-body strength and size — nothing else trains your legs this completely, so every smart plan is built around it.","ar":"تمرين الرجل الأساسي؛ يبني قوة وحجم الرجل كلها، وأي برنامج ذكي لازم يكون مبني عليه."},"cues":[{"en":"Brace your core hard before you descend.","ar":"شدّ بطنك كويس قبل ما تنزل."},{"en":"Knees track over your toes — don't let them cave.","ar":"الركبة في اتجاه صوابع رجلك، متخليهاش تقع لجوا."},{"en":"Hit at least thigh-parallel, then drive up through mid-foot.","ar":"انزل لحد ما الفخذ يوازي الأرض واطلع من نص القدم."}],"mistake":{"en":"Lower back rounding at the bottom — stop at the depth where you can keep it flat and braced.","ar":"ضهرك بيتقوّس في آخر النزول — قف عند الحد اللي تقدر تحافظ فيه على ضهرك مفرود."}},"Bench / Chest Press":{"primary":["chest"],"secondary":["front_delts","triceps"],"why":{"en":"Your main horizontal press — the top builder of chest mass and raw upper-body pushing strength.","ar":"تمرين الصدر الأساسي للدفع الأفقي؛ أحسن تمرين لحجم الصدر وقوة الدفع فوق."},"cues":[{"en":"Pull your shoulder blades back and lock them down.","ar":"اسحب لوح الكتف ورا وثبّته على البنش."},{"en":"Feet planted; lower the bar to your lower chest.","ar":"رجلك مثبتة في الأرض، ونزّل البار على أسفل الصدر."},{"en":"Keep your wrists straight, stacked over your forearms.","ar":"خلّي رسغك مفرود فوق ساعدك على طول."}],"mistake":{"en":"Flaring elbows out to 90° — tuck them closer to ~45° to spare the shoulder.","ar":"بتفتح كوعك ٩٠ درجة فيتعب الكتف — قرّبه لجسمك حوالي ٤٥ درجة."}},"Row":{"primary":["lats","upper_back"],"secondary":["biceps","rear_delts","forearms"],"why":{"en":"Builds back thickness and pulls your posture upright — the balance every plan needs against all the pressing.","ar":"يبني سمك الضهر ويظبط وقفتك، وهو التوازن اللي أي برنامج محتاجه قدام تمارين الدفع."},"cues":[{"en":"Pull to your lower ribs, not your chest.","ar":"اسحب ناحية أسفل الضلوع، مش الصدر."},{"en":"Drive your elbows back and squeeze the blades.","ar":"ودّي كوعك ورا واعصر لوح الكتف."},{"en":"Soft bend in the knees, back flat and steady.","ar":"خلّي ركبتك مثنية شوية وضهرك مفرود وثابت."}],"mistake":{"en":"Yanking with body momentum — slow down and start the pull from your back, not your arms.","ar":"بتسحب بنقز الجسم — اهدى وابدأ السحب من الضهر مش الدراع."}},"Shoulder Press":{"primary":["front_delts"],"secondary":["side_delts","triceps","traps"],"why":{"en":"The key overhead press — builds pressing power and round, capped shoulders.","ar":"تمرين الضغط فوق الأساسي؛ يبني قوة الدفع وكتف مدوّر وعريض."},"cues":[{"en":"Grip just outside your shoulders, elbows slightly in front of the bar.","ar":"امسك أوسع من كتفك شوية وخلّي كوعك قدام البار شوية."},{"en":"Press the bar slightly back over the crown of your head.","ar":"اطلع البار فوق راسك وهو مايل شوية لورا."},{"en":"Lock out fully at the top.","ar":"افرد دراعك بالكامل فوق."}],"mistake":{"en":"Arching the lower back to heave the weight up — squeeze glutes, brace abs, keep ribs down.","ar":"بتقوّس ضهرك عشان تطلع الوزن — اعصر المؤخرة وشدّ البطن وخلّي ضلوعك لتحت."}},"Lat Pulldown":{"primary":["lats"],"secondary":["biceps","upper_back","rear_delts"],"why":{"en":"Builds back width and the V-taper — your best vertical-pull builder while you work toward pull-ups.","ar":"يبني عرض الضهر وشكل الـ V، وأحسن تمرين سحب رأسي وانت لسه بتوصل للعقلة."},"cues":[{"en":"Chest up, bar to your upper chest.","ar":"صدرك لفوق، واسحب البار لأعلى الصدر."},{"en":"Drive your elbows down toward your hips.","ar":"نزّل كوعك ناحية وسطك."},{"en":"Control the bar all the way back up.","ar":"طلّع البار لفوق بتحكّم، متسيبهوش."}],"mistake":{"en":"Leaning way back and swinging — stay fairly upright and lead with the elbows.","ar":"بتميل لورا كتير وتنقز — خلّي جسمك شبه مستقيم واسحب بالكوع."}},"Calf Raise":{"primary":["calves"],"secondary":[],"why":{"en":"Builds lower-leg size, strength, and ankle resilience — the most-skipped muscle that quietly holds up every step and jump.","ar":"يبني حجم وقوة السمانة وثبات الكاحل — أكتر عضلة الناس بتهملها وهي شايلاك في كل خطوة."},"cues":[{"en":"Drop into a full stretch at the bottom.","ar":"نزّل لتحت لآخر مطة."},{"en":"Rise all the way onto your toes.","ar":"اطلع على أطراف صوابعك لآخر ارتفاع."},{"en":"Pause and squeeze for a second at the top.","ar":"ثبّت واعصر ثانية وانت فوق."}],"mistake":{"en":"Bouncing through tiny reps — use the full range and pause top and bottom.","ar":"بتنطط بعدّات صغيرة — اعمل المدى كامل وثبّت فوق وتحت."}},"Incline Press":{"primary":["chest"],"secondary":["front_delts","triceps"],"why":{"en":"Emphasizes the upper chest for a fuller, more balanced chest that flat pressing alone leaves flat up top.","ar":"يركّز على أعلى الصدر عشان صدر ممتلئ ومتوازن، الجزء اللي البنش المستوي بيسيبه ناقص."},"cues":[{"en":"Pull your shoulder blades back and down before you unrack.","ar":"اسحب لوح كتفك ورا وثبّته لتحت قبل ما تبدأ."},{"en":"Lower the bar to your upper chest.","ar":"نزّل البار على أعلى الصدر."},{"en":"Keep elbows tucked around 45°.","ar":"خلّي كوعك مقفول حوالي ٤٥ درجة."}],"mistake":{"en":"Setting the bench too steep so it turns into a shoulder press — keep it around 30°.","ar":"بتعلّي ميلان البنش أوي فيبقى تمرين كتف — خلّيه حوالي ٣٠ درجة."}},"Chest-Supported Row":{"primary":["lats","upper_back","rear_delts"],"secondary":["biceps","traps"],"why":{"en":"Thickens your whole upper back with zero lower-back strain — the smart way to row heavy and safe.","ar":"بيكتّر عضلات الضهر كلها من غير أي ضغط على أسفل الضهر — أذكى طريقة تشد تقيل وانت مرتاح."},"cues":[{"en":"Keep your chest glued to the pad","ar":"خلّي صدرك ملزوق في المسند"},{"en":"Drive your elbows back and down","ar":"اسحب بالكوع لورا وتحت"},{"en":"Squeeze the shoulder blades, no swing","ar":"اعصر لوح الكتف من غير مرجحة"}],"mistake":{"en":"Don't yank with momentum — control the weight and pause a second at the top.","ar":"متخبطش بالمرجحة — تحكّم في الوزن وقف ثانية وانت فوق."}},"Lateral Raise":{"primary":["side_delts"],"secondary":["traps"],"why":{"en":"Builds shoulder width for that capped, 3D look — the go-to isolation for the side delts.","ar":"بيوسّع الكتف ويديك الشكل العريض المدوّر — أحسن تمرين لجانب الكتف."},"cues":[{"en":"Lead with your elbows, not your hands","ar":"ارفع بالكوع مش بالإيد"},{"en":"Raise only to shoulder height","ar":"لحد مستوى الكتف بس"},{"en":"Lower slow and fight gravity","ar":"نزّل بالراحة وقاوم النزول"}],"mistake":{"en":"Too heavy makes the traps take over and you shrug — go lighter and lead from the elbows.","ar":"لو تقيل الترابيس هتشتغل وتهزّ كتافك — خفّف الوزن وارفع بالكوع."}},"Triceps Ext":{"primary":["triceps"],"secondary":[],"why":{"en":"Directly hammers the triceps — the biggest muscle in your arm, so it drives real arm size.","ar":"بيضرب التراي على طول — أكبر عضلة في دراعك، فهو أساس حجم الذراع."},"cues":[{"en":"Pin your elbows in one place","ar":"ثبّت الكوع في مكانه"},{"en":"Get a full stretch at the bottom","ar":"استطالة كاملة تحت"},{"en":"Lock out fully at the top","ar":"افرد الدراع بالكامل فوق"}],"mistake":{"en":"Elbows flaring and drifting — keep them tucked so only the forearms move.","ar":"الكوع بيتفتح ويتحرك — ثبّته وخلّي الساعد بس اللي يتحرك."}},"Biceps Curl":{"primary":["biceps"],"secondary":["forearms"],"why":{"en":"Direct elbow flexion — the cleanest way to build real biceps size and thickness.","ar":"ثني الكوع المباشر — أنضف طريقة تبني بيها حجم الباي وسمكه."},"cues":[{"en":"Keep your elbows pinned to your sides","ar":"الكوع ملزوق في جنبك"},{"en":"Squeeze hard at the top","ar":"اعصر الباي في الآخر"},{"en":"Lower under control, full range","ar":"نزّل متحكّم لآخر مدى"}],"mistake":{"en":"Swinging the body to lift — slow down, kill the momentum, and keep the elbows still.","ar":"بتتمرجح بجسمك عشان ترفع — هدّي، بطّل مرجحة، وثبّت الكوع."}},"Squat":{"primary":["quads","glutes"],"secondary":["adductors","hamstrings","lower_back"],"why":{"en":"The king of lower-body lifts — builds quads and glutes plus full-body strength and bracing.","ar":"ملك تمارين الرجل — بيبني الأمامي والمؤخرة وقوة الجسم كله."},"cues":[{"en":"Brace your core before you descend","ar":"شدّ بطنك قبل ما تنزل"},{"en":"Sit down to at least parallel","ar":"انزل لحد ما الفخذ يوازي الأرض"},{"en":"Push your knees out over your toes","ar":"طلّع ركبك لبرا في اتجاه الصوابع"}],"mistake":{"en":"Knees caving in on the way up — consciously drive them out to track over your toes.","ar":"الركب بتقع لجوا وانت طالع — اطلّعها لبرا على طول القدم."}},"RDL":{"primary":["hamstrings","glutes"],"secondary":["lower_back","forearms"],"why":{"en":"The best hamstring and glute builder — a pure hip hinge that loads the whole posterior chain.","ar":"أحسن تمرين لخلفي الرجل والمؤخرة — هينج من الورك بيشغّل السلسلة الخلفية كلها."},"cues":[{"en":"Soft knees, push your hips back","ar":"ركبة لينة وارجع بالورك لورا"},{"en":"Keep the bar dragging close to your legs","ar":"خلّي البار قريب من رجلك طول الوقت"},{"en":"Flat back, stop at the deep stretch","ar":"ضهرك مفرود، وقف عند أقصى شد في خلفي الرجل"}],"mistake":{"en":"Rounding the lower back or squatting it down — hinge at the hips and keep the back flat.","ar":"بتقوّس أسفل ضهرك أو بتنزل سكوات — اهنج من الورك وخلّي ضهرك مفرود."}},"Leg Press":{"primary":["quads","glutes"],"secondary":["hamstrings","adductors"],"why":{"en":"Loads quads and glutes hard with your back supported — a safe way to add leg volume without spinal load.","ar":"بيحمّل الأمامي والمؤخرة تقيل وضهرك متسند — طريقة آمنة تزوّد حجم الرجل من غير ضغط على العمود."},"cues":[{"en":"Feet shoulder-width, heels flat","ar":"رجلك بعرض الكتف والكعب ثابت"},{"en":"Lower under control to about 90°","ar":"نزّل متحكّم لحد ٩٠ درجة"},{"en":"Don't slam your knees into lockout","ar":"متفردش ركبك بقوة في الآخر"}],"mistake":{"en":"Going too deep lifts your hips and rounds your lower back off the seat — stop before your hips tuck under.","ar":"لو نزلت زيادة هتشيل ورك وتقوّس أسفل ضهرك عن الكرسي — وقف قبل ما مؤخرتك تتلف من على الكرسي."}},"Leg Curl":{"primary":["hamstrings"],"secondary":["calves"],"why":{"en":"Trains the hamstrings' knee-flexion job that hip-hinges like RDLs miss — builds the lower hamstring and helps protect the knee.","ar":"بيشغّل خلفي الرجل في وظيفة تني الركبة اللي الديدليفت مبيوصلهاش — بيبني تحت الفخذ ويساعد يحمي الركبة."},"cues":[{"en":"Lower slow, count 2-3 seconds","ar":"نزّل الوزن بالراحة، عد ٢-٣ ثواني"},{"en":"Pin your hips to the pad — don't let them rise","ar":"ثبّت حوضك على الكرسي، متطلّعوش"},{"en":"Full stretch at the bottom, hard squeeze at the top","ar":"استرتش كامل تحت وقبض جامد فوق"}],"mistake":{"en":"Heaving it up and letting it drop while the hips pop off the pad — slow the lowering and keep your hips down to hold tension.","ar":"بتجذب الوزن وتسيبه يقع والحوض بيطلع فيضيّع الشغل — نزّل بالراحة وثبّت حوضك."}},"Hanging Leg Raise":{"primary":["abs"],"secondary":["obliques","forearms"],"why":{"en":"Trains the abs through a long range under load and teaches pelvic control — the hardest bodyweight core progression.","ar":"بيدرّب البطن على مدى واسع وتحت حمل ويعلّمك تحكّم الحوض — أصعب تمرين بطن بوزن الجسم."},"cues":[{"en":"Curl your pelvis up, don't just lift the legs","ar":"لفّ حوضك لفوق، مش بس ترفع رجلك"},{"en":"No swinging — stay controlled","ar":"من غير مرجحة، اتحكّم في جسمك"},{"en":"Lower slow, no free-fall","ar":"نزّل بالراحة، متسيبش رجلك تقع"}],"mistake":{"en":"Swinging or just raising straight legs works the hip flexors, not the abs — roll the pelvis toward your ribs and pause.","ar":"لو بتترجح أو بترفع رجلك من غير لفّ الحوض، دي رجلك اللي شغالة مش بطنك — لفّ حوضك ناحية ضلوعك وقف لحظة."}},"Incline DB Press":{"primary":["chest","front_delts"],"secondary":["triceps"],"why":{"en":"Biases the upper chest for a fuller, balanced chest, and dumbbells give a deeper stretch with even side-to-side development.","ar":"بيركّز على أعلى الصدر لصدر ممتلئ ومتوازن، والدمبل بيديك استرتش أعمق وتوازن بين الجنبين."},"cues":[{"en":"Set the bench around 30 degrees","ar":"خلّي الميلان ٣٠ درجة تقريبًا"},{"en":"Elbows about 45 degrees from your body, don't flare","ar":"الكوع ٤٥ درجة من جسمك، متفتحوش لبرّه"},{"en":"Full stretch at the bottom, press over the upper chest","ar":"استرتش كامل تحت، وادفع فوق أعلى الصدر"}],"mistake":{"en":"Setting the bench too steep turns it into a shoulder press — keep the incline at 30 degrees max so the chest leads.","ar":"لو الميلان عالي أوي بيبقى ضغط كتف — خلّيه ٣٠ درجة كحد أقصى عشان الصدر يشتغل."}},"Machine Chest Press":{"primary":["chest","front_delts"],"secondary":["triceps"],"why":{"en":"A fixed path lets you push the chest close to failure safely — great for hypertrophy with no stabilizer fatigue or spotter.","ar":"المسار الثابت بيخلّيك تدفع الصدر لحد الفشل بأمان — ممتاز للتضخيم من غير مجهود توازن ولا محتاج حد يأمّنك."},"cues":[{"en":"Set the seat so handles sit at mid-chest","ar":"ظبّط الكرسي إن المسكات في نص الصدر"},{"en":"Chest up, shoulder blades pulled back","ar":"صدرك لفوق ولوح الكتف مسحوب لورا"},{"en":"Don't slam the lockout, keep tension on the chest","ar":"متقفلش الكوع بالعافية، سيب الشد على الصدر"}],"mistake":{"en":"Shrugging the shoulders up shifts load off the chest — set the seat to mid-chest and keep shoulders down and back.","ar":"لو بترفع كتافك لفوق الشغل بيسيب الصدر — ظبّط الكرسي على نص صدرك وخلّي كتافك تحت ولورا."}},"Overhead Triceps Ext":{"primary":["triceps"],"secondary":[],"why":{"en":"The overhead position puts the triceps long head on stretch — the key to complete arm size that pressdowns miss.","ar":"الوضع فوق الراس بيمدّد الراس الطويلة للتراي — سرّ الذراع الكاملة اللي البوش داون بيفوّتها."},"cues":[{"en":"Elbows tucked in, pointing up and forward","ar":"الكوع مقفول جنب راسك، ولفوق وقدّام"},{"en":"Keep the upper arms still, only the forearms move","ar":"ثبّت الجزء العلوي من الدراع، الساعد بس اللي يتحرّك"},{"en":"Full stretch behind the head","ar":"استرتش كامل ورا راسك"}],"mistake":{"en":"Letting the elbows flare and drift loses the stretch — keep them narrow and pointing up and move only your forearms.","ar":"لو الكوع فتح وراح ورا بتضيّع الاسترتش — خلّيه ضيّق ولفوق وحرّك ساعدك بس."}},"Cable Fly":{"primary":["chest"],"secondary":["front_delts"],"why":{"en":"Constant cable tension trains the chest's stretched position and the squeeze — an adduction stimulus presses can't give.","ar":"الشد الثابت للكابل بيدرّب الصدر في الاسترتش والقبضة — تحميل بالضمّ مش هتلاقيه في الضغط."},"cues":[{"en":"Fix a soft elbow bend and hold it the whole set","ar":"ثبّت ليّة بسيطة في الكوع طول السِت"},{"en":"Lead with the hands, squeeze at the midline","ar":"قرّب إيديك لبعض واقبض في النص"},{"en":"Control the stretch on the way out","ar":"اتحكّم في الاسترتش وانت بتفتح"}],"mistake":{"en":"Bending and straightening the elbows turns it into a press — lock a slight bend and think of hugging a tree.","ar":"لو بتثني وتفرد الكوع بيبقى ضغط مش فلاي — ثبّت ليّة بسيطة وتخيّل إنك بتحضن شجرة."}},"Wide Pulldown / Pull-up":{"primary":["lats"],"secondary":["biceps","upper_back","rear_delts"],"why":{"en":"Builds lat width for the V-taper and vertical pulling strength — a foundational back builder.","ar":"بيبني عرض اللاتس للـ V-taper وقوة السحب العمودي — أساس بناء الضهر."},"cues":[{"en":"Drive your elbows down and back","ar":"انزل بالكوع لتحت ولورا"},{"en":"Pull to the upper chest, lead with the chest not the chin","ar":"اسحب لأعلى الصدر، صدرك يتقدّم مش دقنك"},{"en":"Control the stretch at the top","ar":"اتحكّم في الاسترتش فوق"}],"mistake":{"en":"Pulling behind the neck or swinging with momentum works the arms, not the lats — pull to the upper chest with a slight lean and feel the back.","ar":"لو بتسحب ورا الرقبة أو بتترجح ده شغل الدراع مش الضهر — اسحب لأعلى الصدر بميلان بسيط وحسّ بضهرك."}},"Reverse Pec Deck":{"primary":["rear_delts"],"secondary":["upper_back","traps"],"why":{"en":"Isolates the rear delts that pressing always ignores, balancing the shoulder and protecting it long-term — the posture insurance a smart plan needs.","ar":"بيركّز على خلفي الكتف اللي تمارين الدفع بتهمله، فيوازن الكتف ويحميه على المدى الطويل ويظبط وقفتك."},"cues":[{"en":"Lead the motion with your elbows, not your hands","ar":"اسحب من الكوع مش من الإيد"},{"en":"Open the arms wide and feel the rear delt — don't hard-pinch the blades","ar":"افتح دراعك على الآخر وحس بالخلفي، من غير ما تعصر اللوح بقوة"},{"en":"Keep a soft bend in the elbows throughout","ar":"سيب لفة بسيطة في الكوع طول الحركة"}],"mistake":{"en":"Don't yank with your traps and swing — drop the weight and let the rear delts do the pull.","ar":"متشدش بالترابيس وتتأرجح — خفّف الوزن وخلي الخلفي هو اللي بيسحب."}},"Incline DB Curl":{"primary":["biceps"],"secondary":["forearms"],"why":{"en":"The incline lets the arms hang back, stretching the biceps long head under load to build the peak flat curls miss.","ar":"القعدة المايلة بتخلّي دراعك يتعلق ورا، فتمدد الراس الطويلة للباي وهي تحت الوزن وتبني القمة اللي الباي العادي مبيوصلهاش."},"cues":[{"en":"Let the arms hang straight down and slightly back","ar":"سيب الإيد تتعلق لتحت وشوية ورا"},{"en":"Keep elbows pinned — don't let them drift forward","ar":"ثبّت الكوع، متجيبهوش لقدام"},{"en":"Lower slowly through the full stretch","ar":"نزّل بالراحة لحد التمدد الكامل"}],"mistake":{"en":"Don't swing to start the rep — keep the arm back and begin from a full stretch every time.","ar":"متبدأش بمرجحة — سيب دراعك ورا وابدأ من تمدد كامل كل عدة."}},"Hammer Curl":{"primary":["biceps","forearms"],"secondary":[],"why":{"en":"The neutral grip loads the brachialis and forearms, adding arm thickness and grip strength a normal curl leaves on the table.","ar":"القبضة المحايدة بتحمّل البراكياليس والساعد، فبتزوّد سمك الدراع وقوة القبضة اللي الباي العادي مبيعملهاش."},"cues":[{"en":"Thumbs pointing up the whole rep","ar":"الصوابع لفوق طول الحركة"},{"en":"Elbows pinned to your sides","ar":"ثبّت الكوع جنبك"},{"en":"No rocking the torso to move it","ar":"متهزش جسمك عشان تطلّعه"}],"mistake":{"en":"Don't drive it up with hip momentum — keep it strict and a touch lighter so the arm works.","ar":"متستعملش دفع من الوسط — خليها منظبطة وأخف شوية عشان الدراع يشتغل."}},"Squat / Hack":{"primary":["quads","glutes"],"secondary":["adductors","hamstrings"],"why":{"en":"A back-supported squat that overloads the quads and glutes safely, so you push heavy without your lower back capping the set.","ar":"سكوات بسنادة للضهر بيحمّل الرجل والجلوت بأمان، فتقدر تنزل تقيل من غير ما ضهرك يوقّفك."},"cues":[{"en":"Whole foot planted — drive through mid-foot","ar":"ثبّت رجلك كلها وادفع من نص القدم"},{"en":"Bend hips and knees together on the way down","ar":"انزل من الحوض والركبة مع بعض"},{"en":"Descend to at least parallel","ar":"انزل لحد ما الفخد يوازي على الأقل"}],"mistake":{"en":"Don't let the knees cave inward — push them out in line with your toes every rep.","ar":"متسيبش ركبك تقفل لجوا — دفعها بره في اتجاه صوابعك كل عدة."}},"Seated Leg Curl":{"primary":["hamstrings"],"secondary":["calves"],"why":{"en":"Trains the hamstrings in the stretched seated position where they grow best — the knee-flexion job squats and RDLs skip.","ar":"بيدرّب خلفي الرجل في وضع التمدد وانت قاعد، وده أكتر وضع بينمّيه — الشغلانة اللي السكوات والرفعة الميتة بيهملوها."},"cues":[{"en":"Curl deep and squeeze the hamstrings","ar":"اثني لتحت لأخره واعصر خلفي الرجل"},{"en":"Keep hips pinned flat to the pad","ar":"ثبّت الحوض على الكرسي"},{"en":"Fight the weight slowly on the way back","ar":"نزّل الرجوع بالراحة"}],"mistake":{"en":"Don't let the weight slam back — control the negative so tension stays on the hamstrings.","ar":"متسيبش الوزن يرجع يخبط — تحكّم في الرجوع عشان الشد يفضل على خلفي الرجل."}},"Standing Calf":{"primary":["calves"],"secondary":[],"why":{"en":"The straight knee targets the big gastrocnemius through a full stretch — the real driver of calf size most people rush past.","ar":"الركبة المفرودة بتشغّل السمانة الكبيرة (الجاستروك) بتمدد كامل — ده سر حجم السمانة اللي الناس بتستعجل فيه."},"cues":[{"en":"Sink into a full stretch at the bottom","ar":"انزل لتحت لتمدد كامل"},{"en":"Rise all the way up onto the big toes","ar":"اطلع لفوق بالكامل على صوابعك"},{"en":"Pause a beat at the top and bottom","ar":"اثبت لحظة فوق وتحت"}],"mistake":{"en":"Don't bounce tiny reps — slow down and use the full range each time.","ar":"متنطّش عدات قصيرة — بطّئ واستخدم المدى الكامل كل عدة."}},"Incline Barbell Press":{"primary":["chest","front_delts"],"secondary":["triceps"],"why":{"en":"Builds the upper chest that fills the shelf under the collarbone — the region flat pressing under-develops.","ar":"بيبني الجزء العلوي من الصدر اللي بيدّي الامتلاء تحت الترقوة — المنطقة اللي البنش العادي بيهملها."},"cues":[{"en":"Set the bench around 30 degrees","ar":"خلي القعدة حوالي 30 درجة"},{"en":"Touch just below the collarbone on the upper chest","ar":"انزل على أعلى الصدر تحت الترقوة"},{"en":"Keep elbows tucked around 45 degrees","ar":"ثبّت الكوع حوالي 45 درجة"}],"mistake":{"en":"Don't set the bench too steep — past 45 degrees it turns into a shoulder press.","ar":"متخليش القعدة واقفة أوي — فوق 45 درجة بتتحوّل لضغط كتف."}},"Flat DB Press":{"primary":["chest"],"secondary":["front_delts","triceps"],"why":{"en":"Builds a thick, balanced chest with a deeper stretch than the barbell, and each arm works on its own so the strong side can't cover for the weak one.","ar":"بيبني صدر تخين ومتوازن ومطّة أعمق من البار، وكل إيد شغالة لوحدها فالجنب القوي مايعوّضش عن الضعيف."},"cues":[{"en":"Lower the DBs to mid-chest with the elbows tucked to ~45°.","ar":"نزّل الدمبل لنص الصدر والكوع مضموم على ٤٥ درجة."},{"en":"Feel the stretch at the bottom, then press up and slightly in.","ar":"حِس بالمطّة تحت وبعدين اطلع لفوق وقرّب الدمبل من بعض شوية."},{"en":"Keep the shoulder blades pinned back and down.","ar":"خلّي اللوحين مزنوقين ورا وتحت طول الوقت."}],"mistake":{"en":"Don't flare the elbows straight out to 90° — tuck them to ~45° to protect the shoulder.","ar":"ماتفتحش الكوع ٩٠ درجة برّه — ضمّه على ٤٥ عشان تحمي الكتف."}},"Weighted Dip":{"primary":["chest","triceps"],"secondary":["front_delts"],"why":{"en":"One of the best lower-chest and triceps builders; adding load turns a bodyweight move into a serious pressing lift.","ar":"من أحسن تمارين أسفل الصدر والتراي، ولمّا تزوّد وزن بيبقى تمرين ضغط جامد مش مجرد وزن جسم."},"cues":[{"en":"Lean the torso forward to bias the chest.","ar":"ميّل جسمك لقدّام عشان يركّز على الصدر."},{"en":"Lower until the upper arm is about parallel to the floor.","ar":"انزل لحد ما الدراع العلوي يبقى موازي للأرض تقريبًا."},{"en":"Keep the shoulders pulled down, away from your ears.","ar":"خلّي الكتف تحت بعيد عن ودانك."}],"mistake":{"en":"Don't sink too deep or let the shoulders shrug up — it jams the joint; stop at a comfortable stretch.","ar":"ماتنزلش أوطى من اللازم ولا تخلي كتافك ترفع لفوق — ده بيأذي مفصل الكتف؛ قف عند مطّة مريحة."}},"Weighted Pull-up":{"primary":["lats"],"secondary":["biceps","upper_back","forearms"],"why":{"en":"The king of back width; loading it drives real lat growth and a stronger, more athletic upper body.","ar":"ملك عرض الضهر؛ لمّا تحمّله وزن بيكبّر اللاتس فعلًا ويقوّي نص جسمك العلوي."},"cues":[{"en":"Start from a full dead hang with active shoulders.","ar":"ابدأ من تعليقة كاملة والكتف مشدود مش مرتخي."},{"en":"Drive the elbows down and back and lead with the chest.","ar":"اسحب الكوع لتحت ولورا وطلّع صدرك الأول."},{"en":"Pull the chin over the bar, then control the way down.","ar":"طلّع الدقن فوق البار وبعدين اتحكّم في النزول."}],"mistake":{"en":"Don't kip or do half reps — full range from a dead hang to chin over the bar.","ar":"بلاش هزّ الرجل ولا نص عدّات — مدى كامل من التعليقة لحد الدقن فوق البار."}},"Barbell Row":{"primary":["lats","upper_back"],"secondary":["biceps","rear_delts"],"why":{"en":"Builds a thick mid-back and lats and carries over to the deadlift and posture; the foundational horizontal pull.","ar":"بيبني ضهر تخين من النص واللاتس وبيفيد الديدلفت والوقفة؛ أساس السحب الأفقي."},"cues":[{"en":"Hinge to ~45° with a flat back and brace the core hard.","ar":"ميّل لقدّام لحوالي ٤٥ درجة، ضهرك مفرود، وشدّ بطنك كويس."},{"en":"Pull the bar to your lower ribs / upper belly.","ar":"اسحب البار لتحت الضلوع فوق البطن."},{"en":"Squeeze the shoulder blades, don't just yank with the arms.","ar":"اعصر اللوحين، ماتشدّش بالدراع بس."}],"mistake":{"en":"Don't round the lower back or heave with momentum — keep the spine neutral and the reps strict.","ar":"ماتقوّسش ضهرك من تحت ولا تستعمل مرجحة — خلّي الضهر مفرود والعدّة نضيفة."}},"Face Pull":{"primary":["rear_delts"],"secondary":["upper_back","traps"],"why":{"en":"Bulletproofs the shoulders — builds rear delts and mid-back to balance all your pressing and fix posture.","ar":"بيحمي الكتف — بيبني الخلفي ونص الضهر عشان يوازن كل تمارين الضغط ويظبط وقفتك."},"cues":[{"en":"Set the rope at face height and pull toward your forehead.","ar":"ظبّط الحبل على مستوى وشّك واسحبه ناحية جبهتك."},{"en":"Split the rope apart and lead with high elbows.","ar":"افتح الحبل على الجنبين وطلّع الكوع عالي."},{"en":"Add an external rotation at the end — thumbs back.","ar":"لفّ لفّة خارجية في الآخر — الإبهام لورا."}],"mistake":{"en":"Don't go heavy and turn it into a row — light weight, high reps, clean rotation.","ar":"ماتثقّلش لحد ما يبقى سحب ضهر — وزن خفيف وعدّات كتير ولفّة نضيفة."}},"Overhead Press":{"primary":["front_delts"],"secondary":["side_delts","triceps","traps"],"why":{"en":"The main builder for capped, strong shoulders and overhead pressing power; a true test of full-body strength.","ar":"التمرين الأساسي لكتف مدوّر وقوي وقوة الضغط لفوق؛ اختبار حقيقي لقوة الجسم كله."},"cues":[{"en":"Brace glutes and abs; the bar starts at the collarbone.","ar":"شدّ المؤخرة والبطن، والبار يبدأ عند الترقوة."},{"en":"Press up while moving the head back, then push it through.","ar":"اطلع لفوق ورجّع راسك لورا شوية وبعدين عدّي البار قدّام وشّك."},{"en":"Lock out with the bar over mid-foot and the arms by your ears.","ar":"اقفل فوق والبار فوق نص رجلك، والدراع جنب ودانك."}],"mistake":{"en":"Don't lean back and press off the chest — keep the ribs down and the core tight.","ar":"ماتترميش لورا وتضغط بصدرك — نزّل ضلوعك وشدّ وسطك."}},"Cable Lateral Raise":{"primary":["side_delts"],"secondary":["traps"],"why":{"en":"The best isolation for wide, round side delts — the cable keeps tension on the muscle through the whole range.","ar":"أحسن تمرين عزل لكتف عريض ومدوّر — الكابل بيخلّي الشدّ على العضلة طول المدى."},"cues":[{"en":"Cable running behind you; lead with the elbow, not the hand.","ar":"الكابل جاي من ورا ضهرك؛ اطلع بالكوع مش بإيدك."},{"en":"Raise to shoulder height with the little finger slightly up.","ar":"ارفع لحد مستوى الكتف والصباع الصغير أعلى شوية."},{"en":"Lower slowly, keep the tension, don't drop it.","ar":"نزّل بالراحة وحافظ على الشدّ، ماترميهاش."}],"mistake":{"en":"Don't swing or shrug the traps up — keep it slow and let the side delt do the work.","ar":"بلاش مرجحة ولا ترفع الترابيس — خليها بطيئة والكتف الجانبي هو اللي يشتغل."}},"Shrug":{"primary":["traps"],"secondary":["forearms"],"why":{"en":"Builds thick upper traps for a fuller neck-to-shoulder line and a more stable upper back on heavy pulls and carries.","ar":"بيكبّر الترابيس ويدّيك رقبة وكتف مليانة، وبيثبّتلك الضهر أكتر في السحب التقيل والكاري."},"cues":[{"en":"Lift straight up — shrug your shoulders toward your ears.","ar":"اطلع لفوق على طول، ورفّع كتفك ناحية ودانك."},{"en":"Squeeze hard at the top for a second.","ar":"اعصر فوق ثانية وانت في الأعلى."},{"en":"Let the weight stretch the traps at the bottom.","ar":"سيب الوزن ينزل يفرد الترابيس تحت."}],"mistake":{"en":"Don't roll your shoulders in circles — move straight up and down.","ar":"متلفّش كتفك دواير، اطلع وانزل على خط مستقيم."}},"Barbell Curl":{"primary":["biceps"],"secondary":["forearms"],"why":{"en":"The bread-and-butter biceps mass builder — lets you load heavy for real arm size.","ar":"أساس تضخيم الباي، بيخليك تشيل تقيل وتكبّر الدراع فعلاً."},"cues":[{"en":"Pin your elbows to your sides.","ar":"ثبّت كوعك جمب جسمك."},{"en":"Curl up without swinging the bar.","ar":"ارفع من غير مرجحة."},{"en":"Lower slow to a full stretch at the bottom.","ar":"نزّل بالراحة لآخر فرد تحت."}],"mistake":{"en":"Stop swinging with your back — lock your torso and let the biceps do the work.","ar":"بطّل تتمرجح بضهرك، ثبّت جسمك وخلّي الباي هو اللي شغّال."}},"Close-Grip Bench":{"primary":["triceps","chest"],"secondary":["front_delts"],"why":{"en":"A heavy press that overloads the triceps while still hitting the chest — great for lockout power and arm thickness.","ar":"ضغط تقيل بيركّز على التراي وكمان بيشتغّل الصدر، ممتاز لقوة القفل وتخانة الدراع."},"cues":[{"en":"Grip about shoulder-width, not super narrow.","ar":"امسك بعرض الكتف تقريبًا، مش ضيّق أوي."},{"en":"Tuck your elbows in as you lower.","ar":"قفّل كوعك جمب جسمك وانت نازل."},{"en":"Touch the lower chest and drive straight up.","ar":"المس تحت الصدر واطلع لفوق مستقيم."}],"mistake":{"en":"Gripping too narrow wrecks your wrists — keep hands about shoulder-width.","ar":"المسكة الضيّقة أوي بتوجع رسغك، خلّي إيدك بعرض الكتف."}},"Rope Pushdown":{"primary":["triceps"],"secondary":[],"why":{"en":"An isolation staple that hammers the triceps through a full range — spreading the rope at the bottom lets you lock out hard for a strong contraction.","ar":"تمرين عزل بيركّز على التراي على آخره، ولمّا تفتح الحبل تحت بتقفل التراي وتعصره صح."},"cues":[{"en":"Elbows pinned to your sides — only the forearms move.","ar":"ثبّت كوعك جمب جسمك، الساعد بس اللي يتحرك."},{"en":"Spread the rope apart at the bottom.","ar":"افتح الحبل من بعض تحت."},{"en":"Squeeze, then control it back up.","ar":"اعصر تحت وارجّع بالراحة."}],"mistake":{"en":"Don't shove it down with your shoulders — keep elbows fixed and isolate the triceps.","ar":"متنزّلش بكتفك، ثبّت كوعك وخلّي التراي بس اللي شغّال."}}};
+const MUSNAME={chest:{en:'Chest',ar:'صدر'},front_delts:{en:'Front delts',ar:'كتف أمامي'},side_delts:{en:'Side delts',ar:'كتف جانبي'},rear_delts:{en:'Rear delts',ar:'كتف خلفي'},biceps:{en:'Biceps',ar:'باي'},triceps:{en:'Triceps',ar:'تراي'},forearms:{en:'Forearms',ar:'ساعد'},lats:{en:'Lats',ar:'جناحين'},upper_back:{en:'Upper back',ar:'أعلى الظهر'},traps:{en:'Traps',ar:'ترابيس'},lower_back:{en:'Lower back',ar:'أسفل الظهر'},abs:{en:'Abs',ar:'بطن'},obliques:{en:'Obliques',ar:'جانبي البطن'},glutes:{en:'Glutes',ar:'مؤخرة'},quads:{en:'Quads',ar:'أمامي الرجل'},hamstrings:{en:'Hamstrings',ar:'خلفي الرجل'},calves:{en:'Calves',ar:'سمانة'},adductors:{en:'Adductors',ar:'داخلي الفخذ'}};
+const musName=id=>MUSNAME[id]?(MUSNAME[id][LANG]||MUSNAME[id].en):id;
+const MUS_REGION={chest:'chest',front_delts:'shoulders',side_delts:'shoulders',rear_delts:'shoulders',traps:'back',lats:'back',upper_back:'back',lower_back:'core',biceps:'arms',triceps:'arms',forearms:'arms',abs:'core',obliques:'core',quads:'legs',hamstrings:'legs',glutes:'legs',calves:'legs',adductors:'legs'};
+const REGIONS=[['chest',{en:'Chest',ar:'الصدر'}],['back',{en:'Back',ar:'الظهر'}],['shoulders',{en:'Shoulders',ar:'الكتف'}],['arms',{en:'Arms',ar:'الذراع'}],['legs',{en:'Legs',ar:'الرجل'}],['core',{en:'Core',ar:'البطن / الوسط'}]];
+/* stylized front+back muscle figure; only worked muscles light up (primary strong, secondary faint) */
+const FIG_BASE='<circle cx="50" cy="18" r="12" class="bd"/><rect x="33" y="34" width="34" height="56" rx="13" class="bd"/><rect x="15" y="40" width="12" height="52" rx="6" class="bd"/><rect x="73" y="40" width="12" height="52" rx="6" class="bd"/><rect x="35" y="88" width="13" height="104" rx="6" class="bd"/><rect x="52" y="88" width="13" height="104" rx="6" class="bd"/>';
+const MF={chest:'<rect x="35" y="41" width="13" height="15" rx="5"/><rect x="52" y="41" width="13" height="15" rx="5"/>',front_delts:'<circle cx="24" cy="44" r="7"/><circle cx="76" cy="44" r="7"/>',side_delts:'<circle cx="20" cy="49" r="5"/><circle cx="80" cy="49" r="5"/>',biceps:'<ellipse cx="21" cy="62" rx="6" ry="11"/><ellipse cx="79" cy="62" rx="6" ry="11"/>',forearms:'<ellipse cx="21" cy="84" rx="5" ry="11"/><ellipse cx="79" cy="84" rx="5" ry="11"/>',abs:'<rect x="45" y="58" width="10" height="28" rx="3"/>',obliques:'<rect x="37" y="60" width="6" height="22" rx="3"/><rect x="57" y="60" width="6" height="22" rx="3"/>',quads:'<ellipse cx="41" cy="120" rx="7" ry="26"/><ellipse cx="59" cy="120" rx="7" ry="26"/>',adductors:'<ellipse cx="47" cy="118" rx="3" ry="18"/><ellipse cx="53" cy="118" rx="3" ry="18"/>'};
+const MB={traps:'<path d="M40 36 L50 32 L60 36 L56 48 L44 48 Z"/>',rear_delts:'<circle cx="24" cy="44" r="7"/><circle cx="76" cy="44" r="7"/>',triceps:'<ellipse cx="21" cy="62" rx="6" ry="11"/><ellipse cx="79" cy="62" rx="6" ry="11"/>',lats:'<path d="M41 50 Q34 66 46 74 L50 58 Z"/><path d="M59 50 Q66 66 54 74 L50 58 Z"/>',upper_back:'<rect x="42" y="49" width="16" height="9" rx="3"/>',lower_back:'<rect x="44" y="74" width="12" height="14" rx="3"/>',glutes:'<ellipse cx="43" cy="104" rx="9" ry="11"/><ellipse cx="57" cy="104" rx="9" ry="11"/>',hamstrings:'<ellipse cx="41" cy="138" rx="7" ry="24"/><ellipse cx="59" cy="138" rx="7" ry="24"/>',calves:'<ellipse cx="41" cy="178" rx="6" ry="16"/><ellipse cx="59" cy="178" rx="6" ry="16"/>'};
+function muscleFig(pr,se){ pr=pr||[]; se=se||[]; const cls=id=>pr.includes(id)?'m pri':(se.includes(id)?'m sec':null);
+  const s=map=>Object.keys(map).map(id=>{const c=cls(id);return c?`<g class="${c}">${map[id]}</g>`:'';}).join('');
+  return `<svg class="mfig" viewBox="0 0 210 210" fill="none" aria-hidden="true"><g>${FIG_BASE}${s(MF)}</g><g transform="translate(110,0)">${FIG_BASE}${s(MB)}</g><text x="50" y="207" class="figl">${L('vFront')}</text><text x="160" y="207" class="figl">${L('vBack')}</text></svg>`; }
+function exCardHtml(name){ const e=EXDB[name]; if(!e)return '';
+  const chips=(e.primary||[]).map(m=>`<span class="mchip">${musName(m)}</span>`).join('')+(e.secondary||[]).map(m=>`<span class="mchip sec">${musName(m)}</span>`).join('');
+  const cues=(e.cues||[]).map(c=>`<li>${c[LANG]||c.en}</li>`).join('');
+  const why=e.why?(e.why[LANG]||e.why.en):''; const mis=e.mistake?(e.mistake[LANG]||e.mistake.en):'';
+  return `<div class="excard" data-exn="${name}"><div class="exhead"><h3>${exName(name)}</h3><a class="exvid" href="${vid(name)}" target="_blank" rel="noopener" title="${L('watchVideo')}" aria-label="${exName(name)} — ${L('watchVideo')}">${IC.play}</a></div>
+    <div class="exbody"><div class="exfig">${muscleFig(e.primary,e.secondary)}<div class="mchips">${chips}</div></div>
+    <div class="exinfo"><p class="exwhy">${why}</p><div class="excues"><div class="exlbl">${L('formCues')}</div><ul>${cues}</ul></div>${mis?`<div class="exmis">${IC.target}<span><b>${L('avoid')}:</b> ${mis}</span></div>`:''}</div></div></div>`; }
+function renderLearn(){ const R=$('learn'); if(!R)return;
+  const byReg={}; Object.keys(EXDB).forEach(n=>{const pr=(EXDB[n].primary||[])[0]; const reg=MUS_REGION[pr]||'core'; (byReg[reg]=byReg[reg]||[]).push(n);});
+  const secs=REGIONS.filter(([k])=>byReg[k]&&byReg[k].length).map(([k,lab])=>`<section class="lsec"><h2 class="lsech">${lab[LANG]||lab.en} <span class="lcount">${byReg[k].length}</span></h2>${byReg[k].map(exCardHtml).join('')}</section>`).join('');
+  R.innerHTML=`<div class="lintro rv"><div class="eyebrow">${L('vLearnEyebrow')}</div><h2>${L('vLearnTitle')}</h2><p class="sub">${L('vLearnSub')}</p></div>${secs}`;
+}
+
+/* ===== logging vs "last time" + rest timer (ported from the app you loved) ===== */
+function lsGet(k,d){try{const v=localStorage.getItem(k);return v==null?d:v;}catch(e){return d;}}
+function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+let LOGS={}; try{LOGS=JSON.parse(lsGet('vg_logs','{}'))||{};}catch(e){LOGS={};}
+function renderSession(focus){
+  return (SESSIONS[focus]||[]).map(e=>{
+    const name=e[0], p=LOGS[name], w=Number(p&&p.w)||0, rp=Number(p&&p.r)||0, has=w>0&&rp>0, last=has?`${w}${LANG==='ar'?'كجم':'kg'} × ${rp}`:'—';
+    const nm=EXDB[e[0]]?`<button class="exn" type="button" data-exn="${e[0]}" title="${L('learnThis')}">${exName(e[0])}${IC.info}</button>`:exName(e[0]);
+    return `<div class="erow"><span>${nm}${e[1]?` · <i>${exHint(e[1])}</i>`:''}</span><span class="er-r"><a class="exvid" href="${vid(e[0])}" target="_blank" rel="noopener" title="${L('watchVideo')}" aria-label="${exName(e[0])} — ${L('watchVideo')}">${IC.play}</a><b>${e[2]}</b></span></div>
+      <div class="logstrip" data-ex="${encodeURIComponent(name)}">
+        <span class="last">${L('last')} <b>${last}</b></span>
+        <input class="lw" type="number" inputmode="decimal" placeholder="${L('phKg')}" aria-label="${exName(name)} — ${L('phKg')}" value="${has?w:''}">
+        <span class="x">×</span>
+        <input class="lr" type="number" inputmode="numeric" placeholder="${L('phReps')}" aria-label="${exName(name)} — ${L('phReps')}" value="${has?rp:''}">
+        <button class="save" type="button">${L('logBtn')}</button><span class="fb" role="status" aria-live="polite"></span></div>`;
+  }).join('');
+}
+function wireSession(root){
+  root.querySelectorAll('.logstrip').forEach(s=>{
+    const name=decodeURIComponent(s.dataset.ex), w=s.querySelector('.lw'), r=s.querySelector('.lr'),
+      save=s.querySelector('.save'), lastB=s.querySelector('.last b'), fb=s.querySelector('.fb');
+    save.addEventListener('click',()=>{
+      const wv=parseFloat(w.value), rv=parseInt(r.value,10);
+      if(!(wv>0)||!(rv>0)){fb.textContent=L('enterWR');fb.className='fb same';return;}
+      const old=LOGS[name]; let msg=L('logged'), cls='fb up';
+      if(old){ if(wv>old.w||(wv===old.w&&rv>old.r)){msg=L('newBest');cls='fb up';}
+        else if(wv===old.w&&rv===old.r){msg=L('sameLast');cls='fb same';} }
+      LOGS[name]={w:wv,r:rv}; lsSet('vg_logs',JSON.stringify(LOGS));
+      lastB.textContent=`${wv}${LANG==='ar'?'كجم':'kg'} × ${rv}`; fb.textContent=msg; fb.className=cls;
+      const isPR=(msg===L('newBest'));
+      if(isPR){ s.classList.remove('prflash'); void s.offsetWidth; s.classList.add('prflash'); }  // PR celebration
+      vibrate(isPR?[15,45,15]:20); startRest(120);
+      setTimeout(()=>{ if(fb.textContent===msg){fb.textContent='';fb.className='fb';} },3000);
+    });
+  });
+}
+let restT=null, restLeft=0;
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+function startRest(sec){ restLeft=sec; const n=$('rtNum'); if(n)n.textContent=fmt(sec); const b=$('rest'); if(b)b.classList.add('on');
+  if(restT)clearInterval(restT);
+  restT=setInterval(()=>{ restLeft--; if($('rtNum'))$('rtNum').textContent=fmt(Math.max(0,restLeft));
+    if(restLeft<=0){ clearInterval(restT); restT=null; vibrate([30,60,30]); setTimeout(()=>$('rest')&&$('rest').classList.remove('on'),400); } },1000); }
+
+/* ===== today's mission: ring + tasks + streak (closes the daily loop) ===== */
+const CHK='<svg width="12" height="12" viewBox="0 0 24 24"><path d="M5 12l5 5L20 6" stroke="#0A0B0E" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const TASKS=[[IC.plate,'t_meals'],[IC.dumbbell,'t_train'],[IC.water,'t_water'],[IC.pen,'t_log'],[IC.sleep,'t_sleep']];
+const TASK_TX={t_meals:{en:'Ate all meals · hit protein',ar:'كلت كل الوجبات · وصلت البروتين'},t_train:{en:'Trained today',ar:'اتمرّنت النهاردة'},t_water:{en:'3L+ water',ar:'٣ لتر+ مية'},t_log:{en:'Logged my sets',ar:'سجّلت مجموعاتي'},t_sleep:{en:'7–9h sleep',ar:'نمت ٧–٩ ساعات'}};
+const taskName=k=>TASK_TX[k]?(TASK_TX[k][LANG]||TASK_TX[k].en):k;
+function todayKey(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function yKey(){const d=new Date();d.setDate(d.getDate()-1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+let dayState=[]; let dayKeyLoaded='';
+function loadDay(){ dayKeyLoaded=todayKey(); try{dayState=JSON.parse(lsGet('vg_day_'+dayKeyLoaded,'[]'))||[];}catch(e){dayState=[];} while(dayState.length<TASKS.length)dayState.push(false); }
+/* midnight rollover: if the day changed while a session stayed open, re-render the mission from the new (empty) day so stale checkmarks can't be re-persisted or credit the streak */
+function checkRollover(){ if(dayKeyLoaded && dayKeyLoaded!==todayKey() && lastOut){ showResult(lastOut,{animate:false}); return true; } return false; }
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden)checkRollover(); });
+window.addEventListener('focus',checkRollover);
+setInterval(checkRollover,60000);
+function saveDay(){ lsSet('vg_day_'+todayKey(),JSON.stringify(dayState)); }
+function getStreak(){ try{const s=JSON.parse(lsGet('vg_streak','{"count":0,"last":""}'))||{}; return {count:Math.max(0,Math.floor(Number(s.count)||0)),last:typeof s.last==='string'?s.last:''};}catch(e){return{count:0,last:''};} }
+function displayStreak(){ const s=getStreak(); return (s.last===todayKey()||s.last===yKey())?s.count:0; }
+function bumpStreak(){ const s=getStreak(),tk=todayKey(); if(s.last===tk)return s.count; if(s.last===yKey())s.count++; else s.count=1; s.last=tk; lsSet('vg_streak',JSON.stringify(s)); return s.count; }
+function renderMission(){ loadDay();
+  const cks=TASKS.map((t,i)=>`<div class="ck ${dayState[i]?'on':''}" data-i="${i}" role="checkbox" tabindex="0" aria-checked="${dayState[i]?'true':'false'}" aria-label="${taskName(t[1])}"><div class="box">${CHK}</div><span class="em">${t[0]}</span><span class="t">${taskName(t[1])}</span></div>`).join('');
+  return `<div class="focus rv" style="animation-delay:.66s"><div class="streak${displayStreak()?'':' zero'}" id="streakPill">${IC.flame}${displayStreak()?`<span id="streakN">${displayStreak()}</span> ${L('streakLbl')}`:L('streakStart')}</div><h4 style="margin:0 0 12px">${IC.check}<span>${L('mission')}</span></h4><div class="mission"><div class="mring"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#46D07A"/><stop offset="1" stop-color="#2DD4BF"/></linearGradient></defs><circle class="bg" cx="50" cy="50" r="45"/><circle class="fg" id="mfg" cx="50" cy="50" r="45"/></svg><div class="ctr"><div class="p" id="mpct">0/${TASKS.length}</div><div class="s" id="mlbl">${L('mToday')}</div></div></div><div class="checks">${cks}</div></div></div>`;
+}
+function refreshMission(){ const done=dayState.filter(Boolean).length,C=283;
+  if($('mfg'))$('mfg').style.strokeDashoffset=C*(1-done/TASKS.length);
+  if($('mpct'))$('mpct').textContent=done+'/'+TASKS.length;
+  if(done===TASKS.length){ const c=bumpStreak(); const pill=$('streakPill'); if(pill){pill.classList.remove('zero');pill.innerHTML=`${IC.flame}<span id="streakN">${c}</span> ${L('streakLbl')}`;} if($('mlbl'))$('mlbl').textContent=L('mDone'); }
+  else { if($('mlbl'))$('mlbl').textContent=L('mToday'); if($('streakN'))$('streakN').textContent=displayStreak(); } }
+function wireMission(root){ const toggle=ck=>{ if(checkRollover())return; const i=+ck.dataset.i; dayState[i]=!dayState[i]; ck.classList.toggle('on',dayState[i]); ck.setAttribute('aria-checked',dayState[i]?'true':'false'); saveDay(); vibrate(12); refreshMission(); if(dayState.every(Boolean))confetti(); };
+  root.querySelectorAll('.ck').forEach(ck=>{ ck.addEventListener('click',()=>toggle(ck)); ck.addEventListener('keydown',e=>{ if(e.key===' '||e.key==='Enter'){e.preventDefault();toggle(ck);} }); }); setTimeout(refreshMission,80); }
+
+/* ===== count-up (throttle-safe) ===== */
+function countUp(el,to,dur){ el.textContent=0; if(REDUCE){el.textContent=to;return;} const st=performance.now();
+  (function t(now){const p=Math.min(1,(now-st)/dur),e=1-Math.pow(1-p,3);el.textContent=Math.round(to*e);if(p<1)requestAnimationFrame(t);})(st);
+  setTimeout(()=>{el.textContent=to;}, dur+400); }
+
+/* ===== coach message (professional coach voice) ===== */
+function coachMsg(o){
+  const sep=LANG==='ar'?' و ':' & ';
+  const foc=o.weak.length?`${L('c_prio')} <b>${o.weak.map(segName).join(sep)}</b>`:L('c_solid');
+  const hold=o.strong.length?`${LANG==='ar'?' ':', '}${L('c_maintain')} <b>${o.strong.map(segName).join(sep)}</b>`:'';
+  const g=o.goalKey;
+  const line=(g==='leanBulk'||g==='aggressiveBulk')?L('c_bulk'):(g==='cut'||g==='aggressiveCut')?L('c_cut'):L('c_maint');
+  return `${line}. ${foc}${hold}. ${L('c_work')}. 🔥`;
+}
+
+/* ===== render ===== */
+function ring(el,frac,color,instant){ const C=170,c=el.querySelector('.fg'); c.style.stroke=color; c.style.strokeDasharray=C;
+  if(instant){ c.style.transition='none'; c.style.strokeDashoffset=C*(1-frac); return; }
+  c.style.strokeDashoffset=C;
+  setTimeout(()=>{ c.style.transition='stroke-dashoffset .95s cubic-bezier(.22,1,.36,1)'; c.style.strokeDashoffset=C*(1-frac); },40); }
+function macCard(cls,label,color,delay){ const C=170;
+  return `<div class="mac ${cls} rv" style="animation-delay:${delay}"><svg class="ring" viewBox="0 0 74 74" aria-hidden="true"><circle class="bg" cx="37" cy="37" r="27"/><circle class="fg" cx="37" cy="37" r="27" style="stroke:${color};stroke-dasharray:${C};stroke-dashoffset:${C}"/></svg><div class="v">0</div><div class="l">${label} (${GU()})</div></div>`; }
+/* ===== ARISE identity card — the shareable "$100k" signature (replaces the plain calorie block) ===== */
+const MARK_SVG='<svg viewBox="0 0 512 512" aria-hidden="true"><g fill="#D4A857"><rect x="96" y="226" width="320" height="60" rx="16"/><rect x="70" y="176" width="58" height="160" rx="18"/><rect x="36" y="196" width="40" height="120" rx="16"/><rect x="384" y="176" width="58" height="160" rx="18"/><rect x="436" y="196" width="40" height="120" rx="16"/></g></svg>';
+function ariseCardHtml(o){
+  const kcal=o.calories, pP=o.protein*4/kcal, cP=o.carbs*4/kcal, fP=o.fat*9/kcal;
+  const d=new Date(), serial='№ '+d.getFullYear()+' · '+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');
+  const gd=splitGuide(o.splitStyle,o.days);
+  return `<div class="arisecard rv" style="animation-delay:.08s"><div class="cfoil"></div>
+    <div class="ctop"><div class="cmk">${MARK_SVG}</div><div class="cwm">${LANG==='ar'?'انهض':'ARISE'}</div><div class="cserial">${serial}</div></div>
+    <div class="crule"></div>
+    <div class="ccal"><div class="lbl">${L('rCal')}</div><div class="cal"><span id="calN">0</span></div><div class="u">${L('rKcal')} / ${LANG==='ar'?'يوم':'day'} · ${o.rate>0?'+':''}${o.rate} ${L('rWeek')}</div></div>
+    <div class="msplit" aria-hidden="true"><i style="flex:${(pP*100).toFixed(1)};background:var(--gold2)"></i><i style="flex:${(cP*100).toFixed(1)};background:var(--teal)"></i><i style="flex:${(fP*100).toFixed(1)};background:var(--org)"></i></div>
+    <div class="cmacs"><div class="cmac p"><b>${o.protein}</b><span>${L('mProtein')}</span></div><div class="cmac c"><b>${o.carbs}</b><span>${L('mCarbs')}</span></div><div class="cmac f"><b>${o.fat}</b><span>${L('mFat')}</span></div></div>
+    <div class="cchips"><span class="cchip">${goalName(o.goalKey)}</span>${gd?`<span class="cchip">${gd.name}</span>`:''}<span class="cchip">${o.days} ${LANG==='ar'?'أيام':'days'}</span></div>
+    <div class="cfoot">${L('cardTag')}</div></div>`;
+}
+function wireCard(root){ const c=root.querySelector('.arisecard'); if(!c)return;
+  c.addEventListener('pointermove',e=>{ const r=c.getBoundingClientRect(), x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height;
+    c.style.setProperty('--mx',(x*100)+'%'); c.style.setProperty('--my',(y*100)+'%');
+    if(!REDUCE){ c.style.setProperty('--ry',((x-.5)*12)+'deg'); c.style.setProperty('--rx',((.5-y)*12)+'deg'); } });
+  c.addEventListener('pointerleave',()=>{ c.style.setProperty('--rx','0deg'); c.style.setProperty('--ry','0deg'); });
+}
+function showResult(o,opt){
+  const animate = !opt || opt.animate!==false;   // language re-render passes {animate:false}: no confetti, no count-from-0, no scroll jump
+  const kcal=o.calories, pPct=o.protein*4/kcal, cPct=o.carbs*4/kcal, fPct=o.fat*9/kcal;
+  lastOut=o;
+  const chip=(o.weak.length?o.weak.map(k=>`<span class="chip up">▲ ${segName(k)}</span>`).join(''):'')
+    +(o.strong.length?o.strong.map(k=>`<span class="chip hold">= ${segName(k)}</span>`).join(''):'')
+    +(!o.weak.length&&!o.strong.length?`<span class="chip none">${L('balanced')}</span>`:'');
+  const fasting = o.fasting && o.fasting!=='none';
+  const meals = fasting ? buildFastingMeals(o) : buildMeals(o);
+  const split=buildSplit(o.days,o.level,o.splitStyle), gd=splitGuide(o.splitStyle,o.days);
+  const splitWhy = gd?`<div class="splitwhy"><b>${gd.name}${gd.auto?' · '+L('recommended'):''}</b> ${gd.why}</div>`:'';
+  const fastNote = fasting ? `<div class="fastbar rv" style="animation-delay:.42s">🌙 <b>${fastLabel(o.fasting)}</b> — ${L('fastNote')}</div>` : '';
+  const mealsHtml=meals.map((m,i)=>`<div class="mrow" data-mi="${i}"><div><b>${m.name}</b><small class="mfoods">${m.variants[0]}</small></div><div class="mright"><span class="mp" title="${L('mProtein')}">${m.P}${GU()}</span>${m.variants.length>1?`<button class="mswap" type="button" aria-label="${L('swapMeal')}">${IC.swap}<span class="sc">1/${m.variants.length}</span></button>`:''}<span class="mk">${m.kcal} ${L('rKcal')}</span></div></div>`).join('');
+  const chipsHtml=`<div class="chips">${split.map((f,i)=>`<span class="chip ${i===0?'up':'none'}">${L('day')} ${i+1} · ${splitName(f)}</span>`).join('')}</div>`;
+  const sessHtml=`${warmupHtml(split[0])}<div class="sesshint">${L('logEvery')}</div>${renderSession(split[0])}`;
+  const missionHtml=renderMission();
+  const R=$('result');
+  R.innerHTML=`
+    ${ariseCardHtml(o)}
+    <div class="coachbar rv" style="animation-delay:.16s"><span class="em">${IC.trophy}</span><div><div>${coachMsg(o)}</div><div class="coachnote">${coachNote()}</div></div></div>
+    <div class="macros">
+      ${macCard('p',L('mProtein'),'#F2CE85','.18s')}${macCard('c',L('mCarbs'),'#2DD4BF','.24s')}${macCard('f',L('mFat'),'#FF6B35','.30s')}
+    </div>
+    <div class="focus rv" style="animation-delay:.36s"><h4>${IC.target}<span>${L('rPriority')}</span></h4><div class="chips">${chip}</div></div>
+    ${fastNote}
+    <div class="focus rv" style="animation-delay:.48s"><h4>${IC.plate}<span>${L('rDay')} — ${meals.length} ${L('meals_n')} <span style="font-weight:600;color:var(--ink3);font-size:11px">${L('rawEx')}</span></span></h4>${mealsHtml}</div>
+    ${shoppingHtml(o)}
+    <div class="focus rv" style="animation-delay:.54s"><h4>${IC.dumbbell}<span>${L('rSplit')} — ${split.length} ${L('daysWeek')}</span></h4>${chipsHtml}${splitWhy}</div>
+    <div class="focus rv" style="animation-delay:.60s"><h4>${IC.dumbbell}<span>${L('todaySess')} · ${L('day')} 1: ${splitName(split[0])}</span></h4>${sessHtml}</div>
+    ${missionHtml}
+    <div class="rate rv" style="animation-delay:.72s"><span>BMR ${o.bmr} · TDEE ${o.tdee}</span><b>${o.proteinPerKg} ${GU()}/${LANG==='ar'?'كجم':'kg'} · ${L('mProtein')}</b></div>`;
+  R.classList.add('show');
+  const c=R.querySelectorAll('.mac'), nEl=R.querySelector('.arisecard .cal');
+  if(animate){
+    countUp($('calN'),kcal,1100);
+    if(nEl&&!REDUCE){ nEl.classList.remove('lit'); setTimeout(()=>nEl.classList.add('lit'),1080); }  // forged-reveal on land
+    countUp(c[0].querySelector('.v'),o.protein,1000); ring(c[0].querySelector('.ring'),pPct,'#F2CE85');
+    countUp(c[1].querySelector('.v'),o.carbs,1000);   ring(c[1].querySelector('.ring'),cPct,'#2DD4BF');
+    countUp(c[2].querySelector('.v'),o.fat,1000);      ring(c[2].querySelector('.ring'),fPct,'#FF6B35');
+  } else {
+    $('calN').textContent=kcal;
+    c[0].querySelector('.v').textContent=o.protein; ring(c[0].querySelector('.ring'),pPct,'#F2CE85',true);
+    c[1].querySelector('.v').textContent=o.carbs;   ring(c[1].querySelector('.ring'),cPct,'#2DD4BF',true);
+    c[2].querySelector('.v').textContent=o.fat;      ring(c[2].querySelector('.ring'),fPct,'#FF6B35',true);
+  }
+  wireSession(R); wireMission(R); wireMeals(R,meals); wireCard(R);
+  if(animate){ R.scrollIntoView({behavior:REDUCE?'auto':'smooth',block:'start'}); confetti(); }
+}
+function confetti(){ if(REDUCE)return; const cols=['#F2CE85','#FF6B35','#FFFFFF','#46D07A']; for(let i=0;i<26;i++){
+  const d=document.createElement('div'); d.className='confetti'; d.style.left=Math.random()*100+'vw'; d.style.background=cols[i%cols.length];
+  const dur=1400+Math.random()*900; d.style.transition=`transform ${dur}ms linear, top ${dur}ms linear, opacity ${dur}ms`;
+  document.body.appendChild(d); requestAnimationFrame(()=>{ d.style.top='105vh'; d.style.transform=`translateX(${(Math.random()-.5)*160}px) rotate(${Math.random()*720}deg)`; d.style.opacity='0'; });
+  setTimeout(()=>d.remove(),dur+60);} }
+
+function readProfile(){
+  const num=id=>{const v=parseFloat($(id).value);return isNaN(v)?null:v;};
+  const a=num('f-arms'),t=num('f-trunk'),l=num('f-legs'); const seg=(a!=null&&t!=null&&l!=null)?{arms:a,trunk:t,legs:l}:null;
+  const bf=num('f-bf');
+  return {sex:$('f-sex').value,age:num('f-age')||25,height:num('f-height')||175,weight:num('f-weight'),
+    bodyFat:(bf!=null&&bf>=4&&bf<=60)?bf:null,days:parseInt($('f-days').value)||4,level:$('f-level').value,goal:$('f-goal').value,fasting:$('f-fasting').value,
+    split:($('f-split')&&$('f-split').value)||'auto',segmental:seg};
+}
+function generate(){
+  const p=readProfile(); if(!(p.weight>0)){$('f-weight').focus();return;}
+  vibrate(20); lsSet('vg_profile',JSON.stringify(p)); const card=$('ibcard'), out=generatePlan(p);
+  if(REDUCE){showResult(out);return;}
+  card.classList.add('scanning');
+  setTimeout(()=>{card.classList.remove('scanning');vibrate([15,40,25]);showResult(out);},1150);
+}
+$('genBtn').addEventListener('click',generate);
+$('startBtn').addEventListener('click',()=>{$('inbody').scrollIntoView({behavior:REDUCE?'auto':'smooth'});setTimeout(()=>$('f-weight').focus(),400);});
+document.querySelectorAll('button,select,input').forEach(el=>el.addEventListener('pointerdown',()=>vibrate(8)));
+
+/* rest timer controls */
+$('rtAdd').addEventListener('click',()=>{restLeft+=30;$('rtNum').textContent=fmt(restLeft);vibrate(10);});
+$('rtSkip').addEventListener('click',()=>{if(restT)clearInterval(restT);restT=null;$('rest').classList.remove('on');vibrate(15);});
+
+/* backup / restore (export & import all vg_* data) */
+(function(){
+  const isK=k=>k.indexOf('vg_')===0;
+  const collect=()=>{const o={_type:'arise-backup',_ver:1,keys:{}};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(isK(k))o.keys[k]=localStorage.getItem(k);}return o;};
+  const apply=o=>{if(!o||(o._type!=='arise-backup'&&o._type!=='vanguard-backup')||typeof o.keys!=='object'||!o.keys)throw 0;Object.keys(o.keys).forEach(k=>{if(isK(k))localStorage.setItem(k,o.keys[k]);});};
+  const ta=$('bkText'),msg=$('bkMsg'),btn=$('bkApply');
+  const set=(t,c)=>{msg.textContent=t;msg.className='bkmsg'+(c?' '+c:'');};
+  const disarm=()=>{btn.dataset.armed='0';btn.classList.remove('armed');btn.textContent=L('bkRestore');};
+  $('bkDownload').addEventListener('click',()=>{try{const b=new Blob([JSON.stringify(collect(),null,2)],{type:'application/json'});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download='arise-backup.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);set(L('bkDone'),'ok');}catch(e){set(L('bkDlErr'),'warn');}});
+  $('bkCopy').addEventListener('click',()=>{const s=JSON.stringify(collect());ta.value=s;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(s).then(()=>set(L('bkCopied'),'ok')).catch(()=>{ta.focus();ta.select();set(L('bkCopyManual'),'');});}else{ta.focus();ta.select();set(L('bkCopyManual'),'');}});
+  $('bkFile').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{ta.value=rd.result;disarm();set(L('bkFileLoaded'),'ok');};rd.onerror=()=>set(L('bkFileErr'),'warn');rd.readAsText(f);e.target.value='';});
+  btn.addEventListener('click',()=>{let o;try{o=JSON.parse(ta.value);}catch(e){set(L('bkNoCode'),'warn');disarm();return;}if(!o||(o._type!=='arise-backup'&&o._type!=='vanguard-backup')){set(L('bkBadCode'),'warn');disarm();return;}if(btn.dataset.armed!=='1'){btn.dataset.armed='1';btn.classList.add('armed');btn.textContent=L('bkArm');setTimeout(()=>{if(btn.dataset.armed==='1')disarm();},5000);return;}try{apply(o);disarm();set(L('bkRestored'),'ok');setTimeout(()=>location.reload(),800);}catch(e){set(L('bkRestoreErr'),'warn');disarm();}});
+})();
+
+/* remember returning user: prefill saved profile */
+try{ const sp=JSON.parse(lsGet('vg_profile','null'));
+  if(sp){ const set=(id,v)=>{ if(v!=null&&$(id))$(id).value=v; };
+    set('f-weight',sp.weight);set('f-bf',sp.bodyFat);set('f-height',sp.height);set('f-age',sp.age);
+    set('f-sex',sp.sex);set('f-days',sp.days);set('f-level',sp.level);set('f-split',sp.split);set('f-goal',sp.goal);set('f-fasting',sp.fasting);
+    if(sp.segmental){set('f-arms',sp.segmental.arms);set('f-trunk',sp.segmental.trunk);set('f-legs',sp.segmental.legs);} } }catch(e){}
+
+/* apply saved language on first paint (translates static UI + sets dir/RTL) */
+applyStatic();
+
+/* PWA: register the offline service worker (only when served over http/https, not file://) */
+if('serviceWorker' in navigator && location.protocol.indexOf('http')===0){ addEventListener('load',()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); }); }
+</script>
+</body>
+</html>
